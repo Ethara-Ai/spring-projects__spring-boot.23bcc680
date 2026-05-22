@@ -418,25 +418,22 @@ public class SpringApplication {
 		listeners.contextLoaded(context);
 	}
 
-	private void addAotGeneratedInitializerIfNecessary(List<ApplicationContextInitializer<?>> initializers) {
-		if (AotDetector.useGeneratedArtifacts()) {
-			List<ApplicationContextInitializer<?>> aotInitializers = new ArrayList<>(
-					initializers.stream().filter(AotApplicationContextInitializer.class::isInstance).toList());
-			if (aotInitializers.isEmpty()) {
-				Assert.state(this.mainApplicationClass != null, "No application main class found");
-				String initializerClassName = this.mainApplicationClass.getName() + "__ApplicationContextInitializer";
-				if (!ClassUtils.isPresent(initializerClassName, getClassLoader())) {
-					throw new AotInitializerNotFoundException(this.mainApplicationClass, initializerClassName);
-				}
-				aotInitializers.add(AotApplicationContextInitializer.forInitializerClasses(initializerClassName));
-			}
-			initializers.removeAll(aotInitializers);
-			initializers.addAll(0, aotInitializers);
-		}
-		if (NativeDetector.inNativeImage()) {
-			NativeImageRequirementsException.throwIfNotMet();
-		}
-	}
+ private void addAotGeneratedInitializerIfNecessary(List<ApplicationContextInitializer<?>> initializers) {
+ 	if (AotDetector.useGeneratedArtifacts()) {
+ 		List<ApplicationContextInitializer<?>> aotInitializers = new ArrayList<>(
+ 				initializers.stream().filter(AotApplicationContextInitializer.class::isInstance).toList());
+ 		if (aotInitializers.isEmpty()) {
+ 			Assert.state(this.mainApplicationClass != null, "No application main class found");
+ 			String initializerClassName = this.mainApplicationClass.getName() + "__ApplicationContextInitializer";
+ 			aotInitializers.add(AotApplicationContextInitializer.forInitializerClasses(initializerClassName));
+ 		}
+ 		initializers.removeAll(aotInitializers);
+ 		initializers.addAll(0, aotInitializers);
+ 	}
+ 	if (NativeDetector.inNativeImage()) {
+ 		NativeImageRequirementsException.throwIfNotMet();
+ 	}
+ }
 
 	private void refreshContext(ConfigurableApplicationContext context) {
 		if (this.properties.isRegisterShutdownHook()) {
