@@ -296,29 +296,29 @@ class ConfigDataEnvironment {
 		}
 	}
 
-	private Collection<? extends String> getIncludedProfiles(ConfigDataEnvironmentContributors contributors,
-			ConfigDataActivationContext activationContext) {
-		PlaceholdersResolver placeholdersResolver = new ConfigDataEnvironmentContributorPlaceholdersResolver(
-				contributors, activationContext, null, true, this.environment.getConversionService());
-		Set<String> result = new LinkedHashSet<>();
-		for (ConfigDataEnvironmentContributor contributor : contributors) {
-			ConfigurationPropertySource source = contributor.getConfigurationPropertySource();
-			if (source != null && !contributor.hasConfigDataOption(ConfigData.Option.IGNORE_PROFILES)) {
-				Binder binder = new Binder(Collections.singleton(source), placeholdersResolver);
-				binder.bind(Profiles.INCLUDE_PROFILES, STRING_LIST, ProfilesValidator.get(binder))
-					.ifBound((includes) -> {
-						if (!contributor.isActive(activationContext)) {
-							InactiveConfigDataAccessException.throwIfPropertyFound(contributor,
-									Profiles.INCLUDE_PROFILES);
-							InactiveConfigDataAccessException.throwIfPropertyFound(contributor,
-									Profiles.INCLUDE_PROFILES.append("[0]"));
-						}
-						result.addAll(includes);
-					});
-			}
-		}
-		return result;
-	}
+ private Collection<? extends String> getIncludedProfiles(ConfigDataEnvironmentContributors contributors,
+ 		ConfigDataActivationContext activationContext) {
+ 	PlaceholdersResolver placeholdersResolver = new ConfigDataEnvironmentContributorPlaceholdersResolver(
+ 			contributors, activationContext, null, true, this.environment.getConversionService());
+ 	Set<String> result = new LinkedHashSet<>();
+ 	for (ConfigDataEnvironmentContributor contributor : contributors) {
+ 		ConfigurationPropertySource source = contributor.getConfigurationPropertySource();
+ 		if (source != null) {
+ 			Binder binder = new Binder(Collections.singleton(source), placeholdersResolver);
+ 			binder.bind(Profiles.INCLUDE_PROFILES, STRING_LIST, ProfilesValidator.get(binder))
+ 				.ifBound((includes) -> {
+ 					if (!contributor.isActive(activationContext)) {
+ 						InactiveConfigDataAccessException.throwIfPropertyFound(contributor,
+ 								Profiles.INCLUDE_PROFILES);
+ 						InactiveConfigDataAccessException.throwIfPropertyFound(contributor,
+ 								Profiles.INCLUDE_PROFILES.append("[0]"));
+ 					}
+ 					result.addAll(includes);
+ 				});
+ 		}
+ 	}
+ 	return result;
+ }
 
 	private ConfigDataEnvironmentContributors processWithProfiles(ConfigDataEnvironmentContributors contributors,
 			ConfigDataImporter importer, ConfigDataActivationContext activationContext) {
