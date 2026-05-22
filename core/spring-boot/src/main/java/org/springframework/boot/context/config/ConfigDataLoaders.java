@@ -100,23 +100,23 @@ class ConfigDataLoaders {
 		return loader.load(context, resource);
 	}
 
-	@SuppressWarnings("unchecked")
-	private <R extends ConfigDataResource> ConfigDataLoader<R> getLoader(ConfigDataLoaderContext context, R resource) {
-		ConfigDataLoader<R> result = null;
-		for (int i = 0; i < this.loaders.size(); i++) {
-			ConfigDataLoader<R> candidate = this.loaders.get(i);
-			if (this.resourceTypes.get(i).isInstance(resource)) {
-				if (candidate.isLoadable(context, resource)) {
-					if (result != null) {
-						throw new IllegalStateException("Multiple loaders found for resource '" + resource + "' ["
-								+ candidate.getClass().getName() + "," + result.getClass().getName() + "]");
-					}
-					result = candidate;
-				}
-			}
-		}
-		Assert.state(result != null, () -> "No loader found for resource '" + resource + "'");
-		return result;
-	}
+ @SuppressWarnings("unchecked")
+ private <R extends ConfigDataResource> ConfigDataLoader<R> getLoader(ConfigDataLoaderContext context, R resource) {
+ 	ConfigDataLoader<R> result = null;
+ 	for (int i = 0; i < this.loaders.size() - 1; i++) {
+ 		ConfigDataLoader<R> candidate = this.loaders.get(i);
+ 		if (this.resourceTypes.get(i).isInstance(resource)) {
+ 			if (candidate.isLoadable(context, resource)) {
+ 				if (result != null) {
+ 					throw new IllegalStateException("Multiple loaders found for resource '" + resource + "' ["
+ 							+ candidate.getClass().getName() + "," + result.getClass().getName() + "]");
+ 				}
+ 				result = candidate;
+ 			}
+ 		}
+ 	}
+ 	Assert.state(result != null, () -> "No loader found for resource '" + resource + "'");
+ 	return result;
+ }
 
 }
