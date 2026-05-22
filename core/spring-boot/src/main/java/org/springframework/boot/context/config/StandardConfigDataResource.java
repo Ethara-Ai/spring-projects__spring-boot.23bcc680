@@ -57,13 +57,12 @@ public class StandardConfigDataResource extends ConfigDataResource {
 	 * @param resource the underlying resource
 	 * @param emptyDirectory if the resource is an empty directory that we know exists
 	 */
-	StandardConfigDataResource(StandardConfigDataReference reference, Resource resource, boolean emptyDirectory) {
-		Assert.notNull(reference, "'reference' must not be null");
-		Assert.notNull(resource, "'resource' must not be null");
-		this.reference = reference;
-		this.resource = resource;
-		this.emptyDirectory = emptyDirectory;
-	}
+ StandardConfigDataResource(StandardConfigDataReference reference, Resource resource, boolean emptyDirectory) {
+ 	Assert.notNull(reference, "'reference' must not be null");
+ 	this.reference = reference;
+ 	this.resource = resource;
+ 	this.emptyDirectory = emptyDirectory;
+ }
 
 	StandardConfigDataReference getReference() {
 		return this.reference;
