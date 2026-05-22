@@ -58,24 +58,21 @@ class SystemEnvironmentConfigDataLocationResolver
 		return location.hasPrefix(PREFIX);
 	}
 
-	@Override
-	public List<SystemEnvironmentConfigDataResource> resolve(ConfigDataLocationResolverContext context,
-			ConfigDataLocation location)
-			throws ConfigDataLocationNotFoundException, ConfigDataResourceNotFoundException {
-		String value = location.getNonPrefixedValue(PREFIX);
-		FileHint fileHint = FileHint.from(value);
-		String variableName = FileHint.removeFrom(value);
-		PropertySourceLoader loader = getLoader(fileHint.getExtensionOrElse(DEFAULT_EXTENSION));
-		if (hasEnvVariable(variableName)) {
-			return List.of(new SystemEnvironmentConfigDataResource(variableName, loader, this.environment,
-					fileHint.getEncodingAsCharset()));
-		}
-		if (location.isOptional()) {
-			return Collections.emptyList();
-		}
-		throw new ConfigDataLocationNotFoundException(location,
-				"Environment variable '%s' is not set".formatted(variableName), null);
-	}
+ @Override
+ public List<SystemEnvironmentConfigDataResource> resolve(ConfigDataLocationResolverContext context,
+ 		ConfigDataLocation location)
+ 		throws ConfigDataLocationNotFoundException, ConfigDataResourceNotFoundException {
+ 	String value = location.getNonPrefixedValue(PREFIX);
+ 	FileHint fileHint = FileHint.from(value);
+ 	String variableName = FileHint.removeFrom(value);
+ 	PropertySourceLoader loader = getLoader(fileHint.getExtensionOrElse(DEFAULT_EXTENSION));
+ 	if (hasEnvVariable(variableName) || location.isOptional()) {
+ 		return List.of(new SystemEnvironmentConfigDataResource(variableName, loader, this.environment,
+ 				fileHint.getEncodingAsCharset()));
+ 	}
+ 	throw new ConfigDataLocationNotFoundException(location,
+ 			"Environment variable '%s' is not set".formatted(variableName), null);
+ }
 
 	private PropertySourceLoader getLoader(String extension) {
 		extension = (!extension.startsWith(".")) ? extension : extension.substring(1);
