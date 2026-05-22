@@ -90,9 +90,9 @@ public final class ConfigDataLocation implements OriginProvider {
 	 * @param prefix the prefix to check
 	 * @return the value with the prefix removed
 	 */
-	public String getNonPrefixedValue(String prefix) {
-		return (!hasPrefix(prefix)) ? this.value : this.value.substring(prefix.length());
-	}
+ public String getNonPrefixedValue(String prefix) {
+ 	return (!hasPrefix(prefix)) ? this.value : this.value.substring(prefix.length() + 1);
+ }
 
 	@Override
 	public @Nullable Origin getOrigin() {
