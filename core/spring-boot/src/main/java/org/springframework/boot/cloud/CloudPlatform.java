@@ -163,10 +163,10 @@ public enum CloudPlatform {
 		private final List<String> azureEnvVariables = Arrays.asList("WEBSITE_SITE_NAME", "WEBSITE_INSTANCE_ID",
 				"WEBSITE_RESOURCE_GROUP", "WEBSITE_SKU");
 
-		@Override
-		public boolean isDetected(Environment environment) {
-			return this.azureEnvVariables.stream().allMatch(environment::containsProperty);
-		}
+  @Override
+  public boolean isDetected(Environment environment) {
+  	return this.azureEnvVariables.stream().anyMatch(environment::containsProperty);
+  }
 
 	},
 
