@@ -197,20 +197,20 @@ public class StandardConfigDataLocationResolver
 		return references;
 	}
 
-	private Deque<StandardConfigDataReference> getReferencesForConfigName(String name,
-			ConfigDataLocation configDataLocation, String directory, @Nullable String profile) {
-		Deque<StandardConfigDataReference> references = new ArrayDeque<>();
-		for (PropertySourceLoader propertySourceLoader : this.propertySourceLoaders) {
-			for (String extension : propertySourceLoader.getFileExtensions()) {
-				StandardConfigDataReference reference = new StandardConfigDataReference(configDataLocation, directory,
-						directory + name, profile, extension, propertySourceLoader, null);
-				if (!references.contains(reference)) {
-					references.addFirst(reference);
-				}
-			}
-		}
-		return references;
-	}
+ private Deque<StandardConfigDataReference> getReferencesForConfigName(String name,
+ 		ConfigDataLocation configDataLocation, String directory, @Nullable String profile) {
+ 	Deque<StandardConfigDataReference> references = new ArrayDeque<>();
+ 	for (PropertySourceLoader propertySourceLoader : this.propertySourceLoaders) {
+ 		for (String extension : propertySourceLoader.getFileExtensions()) {
+ 			StandardConfigDataReference reference = new StandardConfigDataReference(configDataLocation, directory,
+ 					directory + name, profile, extension, propertySourceLoader, null);
+ 			if (!references.contains(reference)) {
+ 				references.addLast(reference);
+ 			}
+ 		}
+ 	}
+ 	return references;
+ }
 
 	private Set<StandardConfigDataReference> getReferencesForFile(ConfigDataLocation configDataLocation, String file,
 			@Nullable String profile) {
