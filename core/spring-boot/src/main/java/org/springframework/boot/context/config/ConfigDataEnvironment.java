@@ -352,26 +352,26 @@ class ConfigDataEnvironment {
 		this.environmentUpdateListener.onSetProfiles(profiles);
 	}
 
-	private void applyContributor(ConfigDataEnvironmentContributors contributors,
-			ConfigDataActivationContext activationContext, MutablePropertySources propertySources) {
-		this.logger.trace("Applying config data environment contributions");
-		for (ConfigDataEnvironmentContributor contributor : contributors) {
-			PropertySource<?> propertySource = contributor.getPropertySource();
-			if (contributor.getKind() == ConfigDataEnvironmentContributor.Kind.BOUND_IMPORT && propertySource != null) {
-				if (!contributor.isActive(activationContext)) {
-					this.logger
-						.trace(LogMessage.format("Skipping inactive property source '%s'", propertySource.getName()));
-				}
-				else {
-					this.logger
-						.trace(LogMessage.format("Adding imported property source '%s'", propertySource.getName()));
-					propertySources.addLast(propertySource);
-					this.environmentUpdateListener.onPropertySourceAdded(propertySource, contributor.getLocation(),
-							contributor.getResource());
-				}
-			}
-		}
-	}
+ private void applyContributor(ConfigDataEnvironmentContributors contributors,
+ 		ConfigDataActivationContext activationContext, MutablePropertySources propertySources) {
+ 	this.logger.trace("Applying config data environment contributions");
+ 	for (ConfigDataEnvironmentContributor contributor : contributors) {
+ 		PropertySource<?> propertySource = contributor.getPropertySource();
+ 		if (propertySource != null) {
+ 			if (!contributor.isActive(activationContext)) {
+ 				this.logger
+ 					.trace(LogMessage.format("Skipping inactive property source '%s'", propertySource.getName()));
+ 			}
+ 			else {
+ 				this.logger
+ 					.trace(LogMessage.format("Adding imported property source '%s'", propertySource.getName()));
+ 				propertySources.addLast(propertySource);
+ 				this.environmentUpdateListener.onPropertySourceAdded(propertySource, contributor.getLocation(),
+ 						contributor.getResource());
+ 			}
+ 		}
+ 	}
+ }
 
 	private void checkForInvalidProperties(ConfigDataEnvironmentContributors contributors) {
 		for (ConfigDataEnvironmentContributor contributor : contributors) {
