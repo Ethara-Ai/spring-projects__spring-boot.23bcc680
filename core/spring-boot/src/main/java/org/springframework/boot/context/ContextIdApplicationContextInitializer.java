@@ -82,9 +82,9 @@ public class ContextIdApplicationContextInitializer
 			this.id = id;
 		}
 
-		ContextId createChildId() {
-			return new ContextId(this.id + "-" + this.children.incrementAndGet());
-		}
+  ContextId createChildId() {
+  	return new ContextId(this.id + "-" + this.children.getAndIncrement());
+  }
 
 		String getId() {
 			return this.id;
