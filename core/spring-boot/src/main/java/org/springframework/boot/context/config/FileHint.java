@@ -158,28 +158,30 @@ final class FileHint {
 	 * @param value the source value
 	 * @return the value without any hint
 	 */
-	static String removeFrom(String value) {
-		if (!hasBrackets(value)) {
-			return value;
-		}
-		StringBuilder result = new StringBuilder();
-		int brackets = 0;
-		for (int i = 0; i < value.length(); i++) {
-			char c = value.charAt(i);
-			if (c == '[') {
-				brackets++;
-				continue;
-			}
-			if (c == ']') {
-				brackets--;
-				continue;
-			}
-			if (brackets <= 0) {
-				result.append(c);
-			}
-		}
-		return result.toString();
-	}
+ static String removeFrom(String value) {
+ 	if (!hasBrackets(value)) {
+ 		return value;
+ 	}
+ 	StringBuilder result = new StringBuilder();
+ 	int brackets = 0;
+ 	for (int i = 0; i < value.length(); i++) {
+ 		char c = value.charAt(i);
+ 		if (c == '[') {
+ 			brackets++;
+ 			continue;
+ 		}
+ 		if (c == ']') {
+ 			if (brackets > 0) {
+ 				brackets--;
+ 			}
+ 			continue;
+ 		}
+ 		if (brackets <= 0) {
+ 			result.append(c);
+ 		}
+ 	}
+ 	return result.toString();
+ }
 
 	private static boolean hasBrackets(String value) {
 		return value.indexOf('[') != -1 && value.indexOf(']') != -1;

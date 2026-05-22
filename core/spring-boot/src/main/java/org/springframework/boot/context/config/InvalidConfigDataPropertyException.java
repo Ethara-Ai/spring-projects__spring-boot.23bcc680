@@ -105,27 +105,27 @@ public class InvalidConfigDataPropertyException extends ConfigDataException {
 	 * {@link ConfigDataEnvironmentContributor} contains any invalid property.
 	 * @param contributor the contributor to check
 	 */
-	static void throwIfPropertyFound(ConfigDataEnvironmentContributor contributor) {
-		ConfigurationPropertySource propertySource = contributor.getConfigurationPropertySource();
-		if (propertySource != null) {
-			ERRORS.forEach((name, replacement) -> {
-				ConfigurationProperty property = propertySource.getConfigurationProperty(name);
-				if (property != null) {
-					throw new InvalidConfigDataPropertyException(property, false, replacement,
-							contributor.getResource());
-				}
-			});
-			if (contributor.isFromProfileSpecificImport()
-					&& !contributor.hasConfigDataOption(ConfigData.Option.IGNORE_PROFILES)) {
-				PROFILE_SPECIFIC_ERRORS.forEach((name) -> {
-					ConfigurationProperty property = propertySource.getConfigurationProperty(name);
-					if (property != null) {
-						throw new InvalidConfigDataPropertyException(property, true, null, contributor.getResource());
-					}
-				});
-			}
-		}
-	}
+ static void throwIfPropertyFound(ConfigDataEnvironmentContributor contributor) {
+ 	ConfigurationPropertySource propertySource = contributor.getConfigurationPropertySource();
+ 	if (propertySource != null) {
+ 		ERRORS.forEach((name, replacement) -> {
+ 			ConfigurationProperty property = propertySource.getConfigurationProperty(name);
+ 			if (property != null) {
+ 				throw new InvalidConfigDataPropertyException(property, false, replacement,
+ 						contributor.getResource());
+ 			}
+ 		});
+ 		if (contributor.isFromProfileSpecificImport()
+ 				&& contributor.hasConfigDataOption(ConfigData.Option.IGNORE_PROFILES)) {
+ 			PROFILE_SPECIFIC_ERRORS.forEach((name) -> {
+ 				ConfigurationProperty property = propertySource.getConfigurationProperty(name);
+ 				if (property != null) {
+ 					throw new InvalidConfigDataPropertyException(property, true, null, contributor.getResource());
+ 				}
+ 			});
+ 		}
+ 	}
+ }
 
 	private static String getMessage(ConfigurationProperty property, boolean profileSpecific,
 			@Nullable ConfigurationPropertyName replacement, @Nullable ConfigDataResource location) {
