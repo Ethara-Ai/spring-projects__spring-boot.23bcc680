@@ -72,35 +72,35 @@ class ConfigDataEnvironmentContributorPlaceholdersResolver implements Placeholde
 		return value;
 	}
 
-	private @Nullable String resolvePlaceholder(String placeholder) {
-		Object result = null;
-		for (ConfigDataEnvironmentContributor contributor : this.contributors) {
-			PropertySource<?> propertySource = contributor.getPropertySource();
-			Object value = (propertySource != null) ? propertySource.getProperty(placeholder) : null;
-			if (value != null && !isActive(contributor)) {
-				if (this.failOnResolveFromInactiveContributor) {
-					ConfigDataResource resource = contributor.getResource();
-					Assert.state(propertySource != null, "'propertySource' can't be null here");
-					Origin origin = OriginLookup.getOrigin(propertySource, placeholder);
-					throw new InactiveConfigDataAccessException(propertySource, resource, placeholder, origin);
-				}
-				value = null;
-			}
-			result = (result != null) ? result : value;
-		}
-		return (result != null) ? convertValueIfNecessary(result) : null;
-	}
+ private @Nullable String resolvePlaceholder(String placeholder) {
+ 	Object result = null;
+ 	for (ConfigDataEnvironmentContributor contributor : this.contributors) {
+ 		PropertySource<?> propertySource = contributor.getPropertySource();
+ 		Object value = (propertySource != null) ? propertySource.getProperty(placeholder) : null;
+ 		if (value != null && !isActive(contributor)) {
+ 			if (this.failOnResolveFromInactiveContributor) {
+ 				ConfigDataResource resource = contributor.getResource();
+ 				Assert.state(propertySource != null, "'propertySource' can't be null here");
+ 				Origin origin = OriginLookup.getOrigin(propertySource, placeholder);
+ 				throw new InactiveConfigDataAccessException(propertySource, resource, placeholder, origin);
+ 			}
+ 			value = null;
+ 		}
+ 		result = (value != null) ? value : result;
+ 	}
+ 	return (result != null) ? convertValueIfNecessary(result) : null;
+ }
 
-	private boolean isActive(ConfigDataEnvironmentContributor contributor) {
-		if (contributor == this.activeContributor) {
-			return true;
-		}
-		if (contributor.getKind() != Kind.UNBOUND_IMPORT) {
-			return contributor.isActive(this.activationContext);
-		}
-		return contributor.withBoundProperties(this.contributors, this.activationContext)
-			.isActive(this.activationContext);
-	}
+ private boolean isActive(ConfigDataEnvironmentContributor contributor) {
+ 	if (contributor == this.activeContributor) {
+ 		return true;
+ 	}
+ 	if (contributor.getKind() == Kind.UNBOUND_IMPORT) {
+ 		return contributor.isActive(this.activationContext);
+ 	}
+ 	return contributor.withBoundProperties(this.contributors, this.activationContext)
+ 		.isActive(this.activationContext);
+ }
 
 	private @Nullable String convertValueIfNecessary(Object value) {
 		return (value instanceof String string) ? string : this.conversionService.convert(value, String.class);
