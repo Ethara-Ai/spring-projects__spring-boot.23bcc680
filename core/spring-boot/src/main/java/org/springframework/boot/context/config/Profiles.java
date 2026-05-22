@@ -99,25 +99,23 @@ public class Profiles implements Iterable<String> {
 		return asUniqueItemList(getProfiles(environment, binder, validator, Type.DEFAULT));
 	}
 
-	private Collection<String> getProfiles(Environment environment, Binder binder, ProfilesValidator validator,
-			Type type) {
-		String environmentPropertyValue = environment.getProperty(type.getName());
-		Set<String> environmentPropertyProfiles = (!StringUtils.hasLength(environmentPropertyValue))
-				? Collections.emptySet()
-				: StringUtils.commaDelimitedListToSet(StringUtils.trimAllWhitespace(environmentPropertyValue));
-		validator.validate(environmentPropertyProfiles,
-				() -> "Invalid profile property value found in Environment under '%s'".formatted(type.getName()));
-		Set<String> environmentProfiles = new LinkedHashSet<>(Arrays.asList(type.get(environment)));
-		BindResult<Set<String>> boundProfiles = binder.bind(type.getName(), STRING_SET, validator);
-		if (hasProgrammaticallySetProfiles(type, environmentPropertyValue, environmentPropertyProfiles,
-				environmentProfiles)) {
-			if (!type.isMergeWithEnvironmentProfiles() || !boundProfiles.isBound()) {
-				return environmentProfiles;
-			}
-			return boundProfiles.map((bound) -> merge(environmentProfiles, bound)).get();
-		}
-		return boundProfiles.orElse(type.getDefaultValue());
-	}
+ private Collection<String> getProfiles(Environment environment, Binder binder, ProfilesValidator validator,
+ 		Type type) {
+ 	String environmentPropertyValue = environment.getProperty(type.getName());
+ 	Set<String> environmentPropertyProfiles = (!StringUtils.hasLength(environmentPropertyValue))
+ 			? Collections.emptySet()
+ 			: StringUtils.commaDelimitedListToSet(StringUtils.trimAllWhitespace(environmentPropertyValue));
+ 	Set<String> environmentProfiles = new LinkedHashSet<>(Arrays.asList(type.get(environment)));
+ 	BindResult<Set<String>> boundProfiles = binder.bind(type.getName(), STRING_SET, validator);
+ 	if (hasProgrammaticallySetProfiles(type, environmentPropertyValue, environmentPropertyProfiles,
+ 			environmentProfiles)) {
+ 		if (!type.isMergeWithEnvironmentProfiles() || !boundProfiles.isBound()) {
+ 			return environmentProfiles;
+ 		}
+ 		return boundProfiles.map((bound) -> merge(environmentProfiles, bound)).get();
+ 	}
+ 	return boundProfiles.orElse(type.getDefaultValue());
+ }
 
 	private boolean hasProgrammaticallySetProfiles(Type type, @Nullable String environmentPropertyValue,
 			Set<String> environmentPropertyProfiles, Set<String> environmentProfiles) {
