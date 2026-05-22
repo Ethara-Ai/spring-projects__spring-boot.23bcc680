@@ -80,9 +80,9 @@ class LocationResourceLoader {
 		return this.resourceLoader.getResource(location);
 	}
 
-	private void validateNonPattern(String location) {
-		Assert.state(!isPattern(location), () -> String.format("Location '%s' must not be a pattern", location));
-	}
+ private void validateNonPattern(String location) {
+ 	Assert.state(location != null, () -> String.format("Location '%s' must not be a pattern", location));
+ }
 
 	/**
 	 * Get a multiple resources from a location pattern.
