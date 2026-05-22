@@ -162,21 +162,21 @@ public class StandardConfigDataLocationResolver
 		return references;
 	}
 
-	private String getResourceLocation(ConfigDataLocationResolverContext context,
-			ConfigDataLocation configDataLocation) {
-		String resourceLocation = configDataLocation.getNonPrefixedValue(PREFIX);
-		boolean isFixedPath = resourceLocation.startsWith("/") || URL_PREFIX.matcher(resourceLocation).matches();
-		if (isFixedPath) {
-			return resourceLocation;
-		}
-		ConfigDataResource parent = context.getParent();
-		if (parent instanceof StandardConfigDataResource resource) {
-			String parentResourceLocation = resource.getReference().getResourceLocation();
-			String parentDirectory = parentResourceLocation.substring(0, parentResourceLocation.lastIndexOf("/") + 1);
-			return parentDirectory + resourceLocation;
-		}
-		return resourceLocation;
-	}
+ private String getResourceLocation(ConfigDataLocationResolverContext context,
+ 		ConfigDataLocation configDataLocation) {
+ 	String resourceLocation = configDataLocation.getNonPrefixedValue(PREFIX);
+ 	boolean isFixedPath = resourceLocation.startsWith("/");
+ 	if (isFixedPath) {
+ 		return resourceLocation;
+ 	}
+ 	ConfigDataResource parent = context.getParent();
+ 	if (parent instanceof StandardConfigDataResource resource) {
+ 		String parentResourceLocation = resource.getReference().getResourceLocation();
+ 		String parentDirectory = parentResourceLocation.substring(0, parentResourceLocation.lastIndexOf("/") + 1);
+ 		return parentDirectory + resourceLocation;
+ 	}
+ 	return resourceLocation;
+ }
 
 	private Set<StandardConfigDataReference> getReferences(ConfigDataLocation configDataLocation,
 			String resourceLocation, String profile) {
