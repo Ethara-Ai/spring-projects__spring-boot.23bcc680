@@ -110,34 +110,34 @@ public abstract class AnsiOutput {
 		return sb.toString();
 	}
 
-	private static void buildEnabled(StringBuilder sb, Object[] elements) {
-		boolean writingAnsi = false;
-		boolean containsEncoding = false;
-		for (Object element : elements) {
-			if (element instanceof AnsiElement) {
-				containsEncoding = true;
-				if (!writingAnsi) {
-					sb.append(ENCODE_START);
-					writingAnsi = true;
-				}
-				else {
-					sb.append(ENCODE_JOIN);
-				}
-			}
-			else {
-				if (writingAnsi) {
-					sb.append(ENCODE_END);
-					writingAnsi = false;
-				}
-			}
-			sb.append(element);
-		}
-		if (containsEncoding) {
-			sb.append(writingAnsi ? ENCODE_JOIN : ENCODE_START);
-			sb.append(RESET);
-			sb.append(ENCODE_END);
-		}
-	}
+ private static void buildEnabled(StringBuilder sb, Object[] elements) {
+ 	boolean writingAnsi = false;
+ 	boolean containsEncoding = false;
+ 	for (Object element : elements) {
+ 		if (element instanceof AnsiElement) {
+ 			containsEncoding = true;
+ 			if (!writingAnsi) {
+ 				sb.append(ENCODE_START);
+ 				writingAnsi = true;
+ 			}
+ 			else {
+ 				sb.append(ENCODE_JOIN);
+ 			}
+ 		}
+ 		else {
+ 			if (writingAnsi) {
+ 				sb.append(ENCODE_END);
+ 				writingAnsi = false;
+ 			}
+ 		}
+ 		sb.append(element);
+ 	}
+ 	if (containsEncoding) {
+ 		sb.append(!writingAnsi ? ENCODE_JOIN : ENCODE_START);
+ 		sb.append(RESET);
+ 		sb.append(ENCODE_END);
+ 	}
+ }
 
 	private static void buildDisabled(StringBuilder sb, @Nullable Object[] elements) {
 		for (Object element : elements) {
