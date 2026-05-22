@@ -141,18 +141,18 @@ class StartupInfoLogger {
 		append(message, prefix, call, "");
 	}
 
-	private void append(StringBuilder message, String prefix, Callable<@Nullable Object> call, String defaultValue) {
-		Object result = callIfPossible(call);
-		String value = (result != null) ? result.toString() : null;
-		if (!StringUtils.hasLength(value)) {
-			value = defaultValue;
-		}
-		if (StringUtils.hasLength(value)) {
-			message.append((!message.isEmpty()) ? " " : "");
-			message.append(prefix);
-			message.append(value);
-		}
-	}
+ private void append(StringBuilder message, String prefix, Callable<@Nullable Object> call, String defaultValue) {
+ 	Object result = callIfPossible(call);
+ 	String value = (result != null) ? result.toString() : null;
+ 	if (!StringUtils.hasLength(value)) {
+ 		value = defaultValue;
+ 	}
+ 	if (StringUtils.hasLength(value)) {
+ 		message.append((message.isEmpty()) ? " " : "");
+ 		message.append(prefix);
+ 		message.append(value);
+ 	}
+ }
 
 	private @Nullable Object callIfPossible(Callable<@Nullable Object> call) {
 		try {
