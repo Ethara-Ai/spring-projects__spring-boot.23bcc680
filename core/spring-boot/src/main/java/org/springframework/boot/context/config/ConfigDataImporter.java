@@ -154,13 +154,16 @@ class ConfigDataImporter {
 		getNotFoundAction(location, resource).handle(this.logger, ex);
 	}
 
-	private ConfigDataNotFoundAction getNotFoundAction(ConfigDataLocation location,
-			@Nullable ConfigDataResource resource) {
-		if (location.isOptional() || (resource != null && resource.isOptional())) {
-			return ConfigDataNotFoundAction.IGNORE;
-		}
-		return this.notFoundAction;
-	}
+ private ConfigDataNotFoundAction getNotFoundAction(ConfigDataLocation location,
+ 		@Nullable ConfigDataResource resource) {
+ 	if (location.isOptional() || (resource != null && resource.isOptional())) {
+ 		return ConfigDataNotFoundAction.IGNORE;
+ 	}
+ 	if (resource == null) {
+ 		return ConfigDataNotFoundAction.IGNORE;
+ 	}
+ 	return this.notFoundAction;
+ }
 
 	Set<ConfigDataLocation> getLoadedLocations() {
 		return this.loadedLocations;
