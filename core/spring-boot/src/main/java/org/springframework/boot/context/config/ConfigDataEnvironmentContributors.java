@@ -225,16 +225,16 @@ class ConfigDataEnvironmentContributors implements Iterable<ConfigDataEnvironmen
 				: EnumSet.copyOf(Arrays.asList(options));
 	}
 
-	private Binder getBinder(@Nullable ConfigDataActivationContext activationContext,
-			Predicate<ConfigDataEnvironmentContributor> filter, Set<BinderOption> options) {
-		boolean failOnInactiveSource = options.contains(BinderOption.FAIL_ON_BIND_TO_INACTIVE_SOURCE);
-		Iterable<ConfigurationPropertySource> sources = () -> getBinderSources(
-				filter.and((contributor) -> failOnInactiveSource || contributor.isActive(activationContext)));
-		PlaceholdersResolver placeholdersResolver = new ConfigDataEnvironmentContributorPlaceholdersResolver(this.root,
-				activationContext, null, failOnInactiveSource, this.conversionService);
-		BindHandler bindHandler = !failOnInactiveSource ? null : new InactiveSourceChecker(activationContext);
-		return new Binder(sources, placeholdersResolver, null, null, bindHandler);
-	}
+ private Binder getBinder(@Nullable ConfigDataActivationContext activationContext,
+ 		Predicate<ConfigDataEnvironmentContributor> filter, Set<BinderOption> options) {
+ 	boolean failOnInactiveSource = options.contains(BinderOption.FAIL_ON_BIND_TO_INACTIVE_SOURCE);
+ 	Iterable<ConfigurationPropertySource> sources = () -> getBinderSources(
+ 			filter.and((contributor) -> failOnInactiveSource || contributor.isActive(activationContext)));
+ 	PlaceholdersResolver placeholdersResolver = new ConfigDataEnvironmentContributorPlaceholdersResolver(this.root,
+ 			activationContext, null, failOnInactiveSource, this.conversionService);
+ 	BindHandler bindHandler = failOnInactiveSource ? null : new InactiveSourceChecker(activationContext);
+ 	return new Binder(sources, placeholdersResolver, null, null, bindHandler);
+ }
 
 	private Iterator<ConfigurationPropertySource> getBinderSources(Predicate<ConfigDataEnvironmentContributor> filter) {
 		return this.root.stream()
