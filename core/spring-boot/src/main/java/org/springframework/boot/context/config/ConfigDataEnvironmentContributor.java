@@ -281,20 +281,19 @@ class ConfigDataEnvironmentContributor implements Iterable<ConfigDataEnvironment
 				this.configDataOptions, updatedChildren, this.conversionService);
 	}
 
-	private void moveProfileSpecific(Map<ImportPhase, List<ConfigDataEnvironmentContributor>> children) {
-		List<ConfigDataEnvironmentContributor> before = children.get(ImportPhase.BEFORE_PROFILE_ACTIVATION);
-		if (!hasAnyProfileSpecificChildren(before)) {
-			return;
-		}
-		List<ConfigDataEnvironmentContributor> updatedBefore = new ArrayList<>(before.size());
-		List<ConfigDataEnvironmentContributor> updatedAfter = new ArrayList<>();
-		for (ConfigDataEnvironmentContributor contributor : before) {
-			updatedBefore.add(moveProfileSpecificChildren(contributor, updatedAfter));
-		}
-		updatedAfter.addAll(children.getOrDefault(ImportPhase.AFTER_PROFILE_ACTIVATION, Collections.emptyList()));
-		children.put(ImportPhase.BEFORE_PROFILE_ACTIVATION, updatedBefore);
-		children.put(ImportPhase.AFTER_PROFILE_ACTIVATION, updatedAfter);
-	}
+ private void moveProfileSpecific(Map<ImportPhase, List<ConfigDataEnvironmentContributor>> children) {
+ 	List<ConfigDataEnvironmentContributor> before = children.get(ImportPhase.BEFORE_PROFILE_ACTIVATION);
+ 	if (!hasAnyProfileSpecificChildren(before)) {
+ 		return;
+ 	}
+ 	List<ConfigDataEnvironmentContributor> updatedBefore = new ArrayList<>(before.size());
+ 	List<ConfigDataEnvironmentContributor> updatedAfter = new ArrayList<>(children.getOrDefault(ImportPhase.AFTER_PROFILE_ACTIVATION, Collections.emptyList()));
+ 	for (ConfigDataEnvironmentContributor contributor : before) {
+ 		updatedBefore.add(moveProfileSpecificChildren(contributor, updatedAfter));
+ 	}
+ 	children.put(ImportPhase.BEFORE_PROFILE_ACTIVATION, updatedBefore);
+ 	children.put(ImportPhase.AFTER_PROFILE_ACTIVATION, updatedAfter);
+ }
 
 	private ConfigDataEnvironmentContributor moveProfileSpecificChildren(ConfigDataEnvironmentContributor contributor,
 			List<ConfigDataEnvironmentContributor> removed) {
