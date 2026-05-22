@@ -436,16 +436,16 @@ public class SpringApplicationBuilder {
 		return properties(getMapFromKeyValuePairs(defaultProperties));
 	}
 
-	private Map<String, Object> getMapFromKeyValuePairs(String[] properties) {
-		Map<String, Object> map = new HashMap<>();
-		for (String property : properties) {
-			int index = lowestIndexOf(property, ":", "=");
-			String key = (index > 0) ? property.substring(0, index) : property;
-			String value = (index > 0) ? property.substring(index + 1) : "";
-			map.put(key, value);
-		}
-		return map;
-	}
+ private Map<String, Object> getMapFromKeyValuePairs(String[] properties) {
+ 	Map<String, Object> map = new HashMap<>();
+ 	for (String property : properties) {
+ 		int index = lowestIndexOf(property, ":", "=");
+ 		String key = (index > 0) ? property.substring(0, index) : property;
+ 		String value = (index > 0) ? property.substring(index) : "";
+ 		map.put(key, value);
+ 	}
+ 	return map;
+ }
 
 	private int lowestIndexOf(String property, String... candidates) {
 		int index = -1;
