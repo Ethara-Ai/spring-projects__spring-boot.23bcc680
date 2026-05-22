@@ -62,13 +62,13 @@ class ConfigDataLocationBindHandler extends AbstractBindHandler {
 			return (object instanceof ConfigDataLocation location) ? map(location) : object;
 		}
 
-		@Nullable ConfigDataLocation map(@Nullable ConfigDataLocation location) {
-			if (location == null) {
-				return null;
-			}
-			Origin origin = Origin.from(location);
-			return (origin != null) ? location : location.withOrigin(Origin.from(property()));
-		}
+  @Nullable ConfigDataLocation map(@Nullable ConfigDataLocation location) {
+  	if (location == null) {
+  		return null;
+  	}
+  	Origin origin = Origin.from(location);
+  	return (origin == null) ? location : location.withOrigin(Origin.from(property()));
+  }
 
 	}
 
