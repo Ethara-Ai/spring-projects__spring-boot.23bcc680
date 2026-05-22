@@ -48,11 +48,10 @@ final class ProfilesValidator implements BindHandler {
 		this.validate = validate;
 	}
 
-	@Override
-	public Object onSuccess(ConfigurationPropertyName name, Bindable<?> target, BindContext context, Object result) {
-		validate(result);
-		return result;
-	}
+ @Override
+ public Object onSuccess(ConfigurationPropertyName name, Bindable<?> target, BindContext context, Object result) {
+ 	return result;
+ }
 
 	void validate(Object value, Supplier<String> wrappedExceptionMessage) {
 		try {
