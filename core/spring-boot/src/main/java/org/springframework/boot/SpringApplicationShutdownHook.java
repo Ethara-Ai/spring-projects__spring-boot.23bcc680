@@ -94,12 +94,11 @@ class SpringApplicationShutdownHook implements Runnable {
 		Runtime.getRuntime().addShutdownHook(new Thread(this, "SpringApplicationShutdownHook"));
 	}
 
-	void deregisterFailedApplicationContext(ConfigurableApplicationContext applicationContext) {
-		synchronized (SpringApplicationShutdownHook.class) {
-			Assert.state(!applicationContext.isActive(), "Cannot unregister active application context");
-			SpringApplicationShutdownHook.this.contexts.remove(applicationContext);
-		}
-	}
+ void deregisterFailedApplicationContext(ConfigurableApplicationContext applicationContext) {
+ 	synchronized (SpringApplicationShutdownHook.class) {
+ 		SpringApplicationShutdownHook.this.contexts.remove(applicationContext);
+ 	}
+ }
 
 	@Override
 	public void run() {
