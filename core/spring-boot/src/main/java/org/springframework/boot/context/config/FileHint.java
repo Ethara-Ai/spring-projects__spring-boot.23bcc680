@@ -124,34 +124,34 @@ final class FileHint {
 		return new FileHint(Collections.unmodifiableMap(attributes));
 	}
 
-	private static List<String> findBetweenBrackets(String value) {
-		List<String> collected = new ArrayList<>();
-		StringBuilder buffer = new StringBuilder();
-		int brackets = 0;
-		for (int i = 0; i < value.length(); i++) {
-			char c = value.charAt(i);
-			if (c == '[') {
-				if (brackets > 0) {
-					buffer.append(c);
-				}
-				brackets++;
-			}
-			else if (c == ']') {
-				brackets--;
-				if (brackets > 0) {
-					buffer.append(c);
-				}
-				else if (brackets == 0 && !buffer.isEmpty()) {
-					collected.add(buffer.toString());
-					buffer.setLength(0);
-				}
-			}
-			else if (brackets > 0) {
-				buffer.append(c);
-			}
-		}
-		return collected;
-	}
+ private static List<String> findBetweenBrackets(String value) {
+ 	List<String> collected = new ArrayList<>();
+ 	StringBuilder buffer = new StringBuilder();
+ 	int brackets = 0;
+ 	for (int i = 0; i < value.length(); i++) {
+ 		char c = value.charAt(i);
+ 		if (c == '[') {
+ 			if (brackets > 1) {
+ 				buffer.append(c);
+ 			}
+ 			brackets++;
+ 		}
+ 		else if (c == ']') {
+ 			brackets--;
+ 			if (brackets > 0) {
+ 				buffer.append(c);
+ 			}
+ 			else if (brackets == 0 && !buffer.isEmpty()) {
+ 				collected.add(buffer.toString());
+ 				buffer.setLength(0);
+ 			}
+ 		}
+ 		else if (brackets > 0) {
+ 			buffer.append(c);
+ 		}
+ 	}
+ 	return collected;
+ }
 
 	/**
 	 * Remove any hint from the given value.
