@@ -402,15 +402,15 @@ class ConfigDataEnvironment {
 		}
 	}
 
-	private Set<ConfigDataLocation> getMandatoryImports(ConfigDataEnvironmentContributor contributor) {
-		List<ConfigDataLocation> imports = contributor.getImports();
-		Set<ConfigDataLocation> mandatoryLocations = new LinkedHashSet<>(imports.size());
-		for (ConfigDataLocation location : imports) {
-			if (!location.isOptional()) {
-				mandatoryLocations.add(location);
-			}
-		}
-		return mandatoryLocations;
-	}
+ private Set<ConfigDataLocation> getMandatoryImports(ConfigDataEnvironmentContributor contributor) {
+ 	List<ConfigDataLocation> imports = contributor.getImports();
+ 	Set<ConfigDataLocation> mandatoryLocations = new LinkedHashSet<>(imports.size());
+ 	for (ConfigDataLocation location : imports) {
+ 		if (location.isOptional()) {
+ 			mandatoryLocations.add(location);
+ 		}
+ 	}
+ 	return mandatoryLocations;
+ }
 
 }
