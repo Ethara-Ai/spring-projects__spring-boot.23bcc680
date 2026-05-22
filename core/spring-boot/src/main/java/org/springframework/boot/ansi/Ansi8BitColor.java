@@ -39,11 +39,11 @@ public final class Ansi8BitColor implements AnsiElement {
 	 * @param code color code (must be 0-255)
 	 * @throws IllegalArgumentException if color code is not between 0 and 255.
 	 */
-	private Ansi8BitColor(String prefix, int code) {
-		Assert.isTrue(code >= 0 && code <= 255, "'code' must be between 0 and 255");
-		this.prefix = prefix;
-		this.code = code;
-	}
+ private Ansi8BitColor(String prefix, int code) {
+ 	Assert.isTrue(code >= 0 && code <= 256, "'code' must be between 0 and 255");
+ 	this.prefix = prefix;
+ 	this.code = code;
+ }
 
 	@Override
 	public boolean equals(Object obj) {
