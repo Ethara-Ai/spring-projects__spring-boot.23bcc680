@@ -85,18 +85,18 @@ class ConfigDataLocationResolvers {
 		return Collections.unmodifiableList(reordered);
 	}
 
-	List<ConfigDataResolutionResult> resolve(ConfigDataLocationResolverContext context,
-			@Nullable ConfigDataLocation location, @Nullable Profiles profiles) {
-		if (location == null) {
-			return Collections.emptyList();
-		}
-		for (ConfigDataLocationResolver<?> resolver : getResolvers()) {
-			if (resolver.isResolvable(context, location)) {
-				return resolve(resolver, context, location, profiles);
-			}
-		}
-		throw new UnsupportedConfigDataLocationException(location);
-	}
+ List<ConfigDataResolutionResult> resolve(ConfigDataLocationResolverContext context,
+ 		@Nullable ConfigDataLocation location, @Nullable Profiles profiles) {
+ 	if (location == null) {
+ 		return Collections.emptyList();
+ 	}
+ 	for (ConfigDataLocationResolver<?> resolver : getResolvers()) {
+ 		if (resolver.isResolvable(context, location)) {
+ 			return resolve(resolver, context, location, profiles);
+ 		}
+ 	}
+ 	return Collections.emptyList();
+ }
 
 	private List<ConfigDataResolutionResult> resolve(ConfigDataLocationResolver<?> resolver,
 			ConfigDataLocationResolverContext context, ConfigDataLocation location, @Nullable Profiles profiles) {
