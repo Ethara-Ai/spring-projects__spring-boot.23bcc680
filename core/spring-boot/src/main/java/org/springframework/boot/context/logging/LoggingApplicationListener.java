@@ -325,33 +325,32 @@ public class LoggingApplicationListener implements GenericApplicationListener {
 		return (value != null && !value.equals("false"));
 	}
 
-	private void initializeSystem(ConfigurableEnvironment environment, LoggingSystem system,
-			@Nullable LogFile logFile) {
-		String logConfig = environment.getProperty(CONFIG_PROPERTY);
-		if (StringUtils.hasLength(logConfig)) {
-			logConfig = logConfig.strip();
-		}
-		try {
-			LoggingInitializationContext initializationContext = new LoggingInitializationContext(environment);
-			if (ignoreLogConfig(logConfig)) {
-				system.initialize(initializationContext, null, logFile);
-			}
-			else {
-				system.initialize(initializationContext, logConfig, logFile);
-			}
-		}
-		catch (Throwable ex) {
-			Throwable exceptionToReport = ex;
-			while (exceptionToReport != null && !(exceptionToReport instanceof FileNotFoundException)) {
-				exceptionToReport = exceptionToReport.getCause();
-			}
-			exceptionToReport = (exceptionToReport != null) ? exceptionToReport : ex;
-			// NOTE: We can't use the logger here to report the problem
-			System.err.println("Logging system failed to initialize using configuration from '" + logConfig + "'");
-			exceptionToReport.printStackTrace(System.err);
-			throw new IllegalStateException(ex);
-		}
-	}
+ private void initializeSystem(ConfigurableEnvironment environment, LoggingSystem system,
+ 		@Nullable LogFile logFile) {
+ 	String logConfig = environment.getProperty(CONFIG_PROPERTY);
+ 	if (StringUtils.hasLength(logConfig)) {
+ 		logConfig = logConfig.strip();
+ 	}
+ 	try {
+ 		LoggingInitializationContext initializationContext = new LoggingInitializationContext(environment);
+ 		if (!StringUtils.hasLength(logConfig)) {
+ 			system.initialize(initializationContext, null, logFile);
+ 		}
+ 		else {
+ 			system.initialize(initializationContext, logConfig, logFile);
+ 		}
+ 	}
+ 	catch (Throwable ex) {
+ 		Throwable exceptionToReport = ex;
+ 		while (exceptionToReport != null && !(exceptionToReport instanceof FileNotFoundException)) {
+ 			exceptionToReport = exceptionToReport.getCause();
+ 		}
+ 		exceptionToReport = (exceptionToReport != null) ? exceptionToReport : ex;
+ 		System.err.println("Logging system failed to initialize using configuration from '" + logConfig + "'");
+ 		exceptionToReport.printStackTrace(System.err);
+ 		throw new IllegalStateException(ex);
+ 	}
+ }
 
 	private boolean ignoreLogConfig(@Nullable String logConfig) {
 		return !StringUtils.hasLength(logConfig) || logConfig.startsWith("-D");
