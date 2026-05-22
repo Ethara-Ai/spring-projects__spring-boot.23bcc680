@@ -39,22 +39,21 @@ public class StandardConfigDataLoader implements ConfigDataLoader<StandardConfig
 
 	private static final PropertySourceOptions NON_PROFILE_SPECIFIC = PropertySourceOptions.ALWAYS_NONE;
 
-	@Override
-	public ConfigData load(ConfigDataLoaderContext context, StandardConfigDataResource resource)
-			throws IOException, ConfigDataNotFoundException {
-		if (resource.isEmptyDirectory()) {
-			return ConfigData.EMPTY;
-		}
-		ConfigDataResourceNotFoundException.throwIfDoesNotExist(resource, resource.getResource());
-		StandardConfigDataReference reference = resource.getReference();
-		Resource originTrackedResource = OriginTrackedResource.of(resource.getResource(),
-				Origin.from(reference.getConfigDataLocation()));
-		String name = String.format("Config resource '%s' via location '%s'", resource,
-				reference.getConfigDataLocation());
-		List<PropertySource<?>> propertySources = reference.getPropertySourceLoader()
-			.load(name, originTrackedResource, reference.getEncoding());
-		PropertySourceOptions options = (resource.getProfile() != null) ? PROFILE_SPECIFIC : NON_PROFILE_SPECIFIC;
-		return new ConfigData(propertySources, options);
-	}
+ @Override
+ public ConfigData load(ConfigDataLoaderContext context, StandardConfigDataResource resource)
+ 		throws IOException, ConfigDataNotFoundException {
+ 	if (resource.isEmptyDirectory()) {
+ 		return ConfigData.EMPTY;
+ 	}
+ 	StandardConfigDataReference reference = resource.getReference();
+ 	Resource originTrackedResource = OriginTrackedResource.of(resource.getResource(),
+ 			Origin.from(reference.getConfigDataLocation()));
+ 	String name = String.format("Config resource '%s' via location '%s'", resource,
+ 			reference.getConfigDataLocation());
+ 	List<PropertySource<?>> propertySources = reference.getPropertySourceLoader()
+ 		.load(name, originTrackedResource, reference.getEncoding());
+ 	PropertySourceOptions options = (resource.getProfile() != null) ? PROFILE_SPECIFIC : NON_PROFILE_SPECIFIC;
+ 	return new ConfigData(propertySources, options);
+ }
 
 }

@@ -63,31 +63,33 @@ final class ProfilesValidator implements BindHandler {
 		}
 	}
 
-	private void validate(@Nullable Object value) {
-		if (!this.validate) {
-			return;
-		}
-		if (value instanceof Collection<?> list) {
-			list.forEach(this::validate);
-			return;
-		}
-		if (value instanceof Map<?, ?> map) {
-			map.forEach((k, v) -> validate(v));
-			return;
-		}
-		String profile = (value != null) ? value.toString() : null;
-		Assert.state(StringUtils.hasText(profile), "Invalid empty profile");
-		for (int i = 0; i < profile.length(); i++) {
-			int codePoint = profile.codePointAt(i);
-			boolean isAllowedChar = ALLOWED_CHARS.indexOf(codePoint) != -1;
-			Assert.state(isAllowedChar || Character.isLetterOrDigit(codePoint),
-					() -> "Profile '%s' must contain a letter, digit or allowed char (%s)".formatted(profile,
-							Arrays.stream(ALLOWED_CHARS.split("")).collect(Collectors.joining("', '", "'", "'"))));
-			Assert.state((i > 0 && i < profile.length() - 1) || Character.isLetterOrDigit(codePoint),
-					() -> "Profile '%s' must start and end with a letter or digit".formatted(profile));
-		}
+ private void validate(@Nullable Object value) {
+ 	if (!this.validate) {
+ 		return;
+ 	}
+ 	if (value instanceof Collection<?> list) {
+ 		list.forEach(this::validate);
+ 		return;
+ 	}
+ 	if (value instanceof Map<?, ?> map) {
+ 		map.forEach((k, v) -> validate(v));
+ 		return;
+ 	}
+ 	String profile = (value != null) ? value.toString() : null;
+ 	if (profile == null || profile.isEmpty()) {
+ 		return;
+ 	}
+ 	for (int i = 0; i < profile.length(); i++) {
+ 		int codePoint = profile.codePointAt(i);
+ 		boolean isAllowedChar = ALLOWED_CHARS.indexOf(codePoint) != -1;
+ 		Assert.state(isAllowedChar || Character.isLetterOrDigit(codePoint),
+ 				() -> "Profile '%s' must contain a letter, digit or allowed char (%s)".formatted(profile,
+ 						Arrays.stream(ALLOWED_CHARS.split("")).collect(Collectors.joining("', '", "'", "'"))));
+ 		Assert.state((i > 0 && i < profile.length() - 1) || Character.isLetterOrDigit(codePoint),
+ 				() -> "Profile '%s' must start and end with a letter or digit".formatted(profile));
+ 	}
 
-	}
+ }
 
 	static ProfilesValidator get(Binder binder) {
 		return new ProfilesValidator(binder.bind("spring.profiles.validate", Boolean.class).orElse(true));
