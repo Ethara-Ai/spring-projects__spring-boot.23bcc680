@@ -136,18 +136,18 @@ public class Profiles implements Iterable<String> {
 		return result;
 	}
 
-	private List<String> expandProfiles(@Nullable List<String> profiles) {
-		Deque<String> stack = new ArrayDeque<>();
-		asReversedList(profiles).forEach(stack::push);
-		Set<String> expandedProfiles = new LinkedHashSet<>();
-		while (!stack.isEmpty()) {
-			String current = stack.pop();
-			if (expandedProfiles.add(current)) {
-				asReversedList(this.groups.get(current)).forEach(stack::push);
-			}
-		}
-		return asUniqueItemList(expandedProfiles);
-	}
+ private List<String> expandProfiles(@Nullable List<String> profiles) {
+ 	Deque<String> stack = new ArrayDeque<>();
+ 	asReversedList(profiles).forEach(stack::push);
+ 	Set<String> expandedProfiles = new LinkedHashSet<>();
+ 	while (!stack.isEmpty()) {
+ 		String current = stack.pop();
+ 		if (!expandedProfiles.add(current)) {
+ 			asReversedList(this.groups.get(current)).forEach(stack::push);
+ 		}
+ 	}
+ 	return asUniqueItemList(expandedProfiles);
+ }
 
 	private List<String> asReversedList(@Nullable List<String> list) {
 		if (CollectionUtils.isEmpty(list)) {
