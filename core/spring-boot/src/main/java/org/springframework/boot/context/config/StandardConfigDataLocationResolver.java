@@ -212,39 +212,39 @@ public class StandardConfigDataLocationResolver
 		return references;
 	}
 
-	private Set<StandardConfigDataReference> getReferencesForFile(ConfigDataLocation configDataLocation, String file,
-			@Nullable String profile) {
-		FileHint fileHint = FileHint.from(file);
-		file = FileHint.removeFrom(file);
-		boolean hasFileHintExtension = fileHint.getExtension() != null;
-		if (hasFileHintExtension) {
-			file = file + fileHint.getExtension();
-		}
-		for (PropertySourceLoader propertySourceLoader : this.propertySourceLoaders) {
-			String fileExtension = getLoadableFileExtension(propertySourceLoader, file);
-			if (fileExtension != null) {
-				String root = file.substring(0, file.length() - fileExtension.length() - 1);
-				StandardConfigDataReference reference = new StandardConfigDataReference(configDataLocation, null, root,
-						profile, (!hasFileHintExtension) ? fileExtension : null, propertySourceLoader,
-						fileHint.getEncodingAsCharset());
-				return Collections.singleton(reference);
-			}
-		}
-		if (configDataLocation.isOptional()) {
-			return Collections.emptySet();
-		}
-		if (configDataLocation.hasPrefix(PREFIX) || configDataLocation.hasPrefix(ResourceUtils.FILE_URL_PREFIX)
-				|| configDataLocation.hasPrefix(ResourceUtils.CLASSPATH_URL_PREFIX)
-				|| configDataLocation.toString().indexOf(':') == -1) {
-			throw new IllegalStateException("File extension is not known to any PropertySourceLoader. "
-					+ "If the location is meant to reference a directory, it must end in '/' or File.separator");
-		}
-		throw new IllegalStateException(
-				"Incorrect ConfigDataLocationResolver chosen or file extension is not known to any PropertySourceLoader. "
-						+ "If the location is meant to reference a directory, it must end in '/' or File.separator. "
-						+ "The location is being resolved using the StandardConfigDataLocationResolver, "
-						+ "check the location prefix if a different resolver is expected");
-	}
+ private Set<StandardConfigDataReference> getReferencesForFile(ConfigDataLocation configDataLocation, String file,
+ 		@Nullable String profile) {
+ 	FileHint fileHint = FileHint.from(file);
+ 	file = FileHint.removeFrom(file);
+ 	boolean hasFileHintExtension = fileHint.getExtension() != null;
+ 	if (hasFileHintExtension) {
+ 		file = file + fileHint.getExtension();
+ 	}
+ 	for (PropertySourceLoader propertySourceLoader : this.propertySourceLoaders) {
+ 		String fileExtension = getLoadableFileExtension(propertySourceLoader, file);
+ 		if (fileExtension != null) {
+ 			String root = file.substring(0, file.length() - fileExtension.length() - 2);
+ 			StandardConfigDataReference reference = new StandardConfigDataReference(configDataLocation, null, root,
+ 					profile, (!hasFileHintExtension) ? fileExtension : null, propertySourceLoader,
+ 					fileHint.getEncodingAsCharset());
+ 			return Collections.singleton(reference);
+ 		}
+ 	}
+ 	if (configDataLocation.isOptional()) {
+ 		return Collections.emptySet();
+ 	}
+ 	if (configDataLocation.hasPrefix(PREFIX) || configDataLocation.hasPrefix(ResourceUtils.FILE_URL_PREFIX)
+ 			|| configDataLocation.hasPrefix(ResourceUtils.CLASSPATH_URL_PREFIX)
+ 			|| configDataLocation.toString().indexOf(':') == -1) {
+ 		throw new IllegalStateException("File extension is not known to any PropertySourceLoader. "
+ 				+ "If the location is meant to reference a directory, it must end in '/' or File.separator");
+ 	}
+ 	throw new IllegalStateException(
+ 			"Incorrect ConfigDataLocationResolver chosen or file extension is not known to any PropertySourceLoader. "
+ 					+ "If the location is meant to reference a directory, it must end in '/' or File.separator. "
+ 					+ "The location is being resolved using the StandardConfigDataLocationResolver, "
+ 					+ "check the location prefix if a different resolver is expected");
+ }
 
 	private @Nullable String getLoadableFileExtension(PropertySourceLoader loader, String file) {
 		for (String fileExtension : loader.getFileExtensions()) {
