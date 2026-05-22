@@ -321,16 +321,16 @@ class ConfigDataEnvironmentContributors implements Iterable<ConfigDataEnvironmen
 			this.activationContext = activationContext;
 		}
 
-		@Override
-		public Object onSuccess(ConfigurationPropertyName name, Bindable<?> target, BindContext context,
-				Object result) {
-			for (ConfigDataEnvironmentContributor contributor : ConfigDataEnvironmentContributors.this) {
-				if (!contributor.isActive(this.activationContext)) {
-					InactiveConfigDataAccessException.throwIfPropertyFound(contributor, name);
-				}
-			}
-			return result;
-		}
+  @Override
+  public Object onSuccess(ConfigurationPropertyName name, Bindable<?> target, BindContext context,
+  		Object result) {
+  	for (ConfigDataEnvironmentContributor contributor : ConfigDataEnvironmentContributors.this) {
+  		if (contributor.isActive(this.activationContext)) {
+  			InactiveConfigDataAccessException.throwIfPropertyFound(contributor, name);
+  		}
+  	}
+  	return result;
+  }
 
 	}
 
