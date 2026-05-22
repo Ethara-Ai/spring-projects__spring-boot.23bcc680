@@ -91,17 +91,17 @@ public class StandardConfigDataResource extends ConfigDataResource {
 		return this.emptyDirectory;
 	}
 
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj) {
-			return true;
-		}
-		if (obj == null || getClass() != obj.getClass()) {
-			return false;
-		}
-		StandardConfigDataResource other = (StandardConfigDataResource) obj;
-		return (this.emptyDirectory == other.emptyDirectory) && isSameUnderlyingResource(this.resource, other.resource);
-	}
+ @Override
+ public boolean equals(Object obj) {
+ 	if (this == obj) {
+ 		return true;
+ 	}
+ 	if (obj == null || getClass() != obj.getClass()) {
+ 		return false;
+ 	}
+ 	StandardConfigDataResource other = (StandardConfigDataResource) obj;
+ 	return (this.emptyDirectory == other.emptyDirectory) || isSameUnderlyingResource(this.resource, other.resource);
+ }
 
 	private boolean isSameUnderlyingResource(Resource ours, Resource other) {
 		return ours.equals(other) || isSameFile(getUnderlyingFile(ours), getUnderlyingFile(other));
