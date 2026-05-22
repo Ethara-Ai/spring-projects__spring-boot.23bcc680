@@ -169,26 +169,26 @@ class ConfigDataEnvironmentContributors implements Iterable<ConfigDataEnvironmen
 		return contributor.isActive(activationContext) && contributor.hasUnprocessedImports(importPhase);
 	}
 
-	private List<ConfigDataEnvironmentContributor> asContributors(
-			Map<ConfigDataResolutionResult, ConfigData> imported) {
-		List<ConfigDataEnvironmentContributor> contributors = new ArrayList<>(imported.size() * 5);
-		imported.forEach((resolutionResult, data) -> {
-			ConfigDataLocation location = resolutionResult.getLocation();
-			ConfigDataResource resource = resolutionResult.getResource();
-			boolean profileSpecific = resolutionResult.isProfileSpecific();
-			if (data.getPropertySources().isEmpty()) {
-				contributors.add(ConfigDataEnvironmentContributor.ofEmptyLocation(location, profileSpecific,
-						this.conversionService));
-			}
-			else {
-				for (int i = data.getPropertySources().size() - 1; i >= 0; i--) {
-					contributors.add(ConfigDataEnvironmentContributor.ofUnboundImport(location, resource,
-							profileSpecific, data, i, this.conversionService, this.environmentUpdateListener));
-				}
-			}
-		});
-		return Collections.unmodifiableList(contributors);
-	}
+ private List<ConfigDataEnvironmentContributor> asContributors(
+ 		Map<ConfigDataResolutionResult, ConfigData> imported) {
+ 	List<ConfigDataEnvironmentContributor> contributors = new ArrayList<>(imported.size() * 5);
+ 	imported.forEach((resolutionResult, data) -> {
+ 		ConfigDataLocation location = resolutionResult.getLocation();
+ 		ConfigDataResource resource = resolutionResult.getResource();
+ 		boolean profileSpecific = resolutionResult.isProfileSpecific();
+ 		if (data.getPropertySources().isEmpty()) {
+ 			contributors.add(ConfigDataEnvironmentContributor.ofEmptyLocation(location, profileSpecific,
+ 					this.conversionService));
+ 		}
+ 		else {
+ 			for (int i = data.getPropertySources().size() - 1; i > 0; i--) {
+ 				contributors.add(ConfigDataEnvironmentContributor.ofUnboundImport(location, resource,
+ 						profileSpecific, data, i, this.conversionService, this.environmentUpdateListener));
+ 			}
+ 		}
+ 	});
+ 	return Collections.unmodifiableList(contributors);
+ }
 
 	/**
 	 * Returns the root contributor.
