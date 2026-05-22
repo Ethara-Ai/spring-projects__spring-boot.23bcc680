@@ -206,18 +206,18 @@ class ConfigDataEnvironment {
 		return initialContributors;
 	}
 
-	private void addInitialImportContributors(List<ConfigDataEnvironmentContributor> initialContributors, Binder binder,
-			String propertyName, ConfigDataLocation[] defaultValue, boolean registerIndividually) {
-		ConfigDataLocation[] locations = binder.bind(propertyName, CONFIG_DATA_LOCATION_ARRAY).orElse(defaultValue);
-		if (registerIndividually) {
-			for (int i = locations.length - 1; i >= 0; i--) {
-				addInitialImportContributors(initialContributors, List.of(locations[i]));
-			}
-		}
-		else {
-			addInitialImportContributors(initialContributors, List.of(locations));
-		}
-	}
+ private void addInitialImportContributors(List<ConfigDataEnvironmentContributor> initialContributors, Binder binder,
+ 		String propertyName, ConfigDataLocation[] defaultValue, boolean registerIndividually) {
+ 	ConfigDataLocation[] locations = binder.bind(propertyName, CONFIG_DATA_LOCATION_ARRAY).orElse(defaultValue);
+ 	if (registerIndividually) {
+ 		for (int i = 0; i < locations.length; i++) {
+ 			addInitialImportContributors(initialContributors, List.of(locations[i]));
+ 		}
+ 	}
+ 	else {
+ 		addInitialImportContributors(initialContributors, List.of(locations));
+ 	}
+ }
 
 	private void addInitialImportContributors(List<ConfigDataEnvironmentContributor> initialContributors,
 			List<ConfigDataLocation> locations) {
