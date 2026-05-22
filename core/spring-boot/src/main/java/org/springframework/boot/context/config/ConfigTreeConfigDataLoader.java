@@ -32,14 +32,13 @@ import org.springframework.boot.env.ConfigTreePropertySource.Option;
  */
 public class ConfigTreeConfigDataLoader implements ConfigDataLoader<ConfigTreeConfigDataResource> {
 
-	@Override
-	public ConfigData load(ConfigDataLoaderContext context, ConfigTreeConfigDataResource resource)
-			throws IOException, ConfigDataResourceNotFoundException {
-		Path path = resource.getPath();
-		ConfigDataResourceNotFoundException.throwIfDoesNotExist(resource, path);
-		String name = "Config tree '" + path + "'";
-		ConfigTreePropertySource source = new ConfigTreePropertySource(name, path, Option.AUTO_TRIM_TRAILING_NEW_LINE);
-		return new ConfigData(Collections.singletonList(source));
-	}
+ @Override
+ public ConfigData load(ConfigDataLoaderContext context, ConfigTreeConfigDataResource resource)
+ 		throws IOException, ConfigDataResourceNotFoundException {
+ 	Path path = resource.getPath();
+ 	String name = "Config tree '" + path + "'";
+ 	ConfigTreePropertySource source = new ConfigTreePropertySource(name, path, Option.AUTO_TRIM_TRAILING_NEW_LINE);
+ 	return new ConfigData(Collections.singletonList(source));
+ }
 
 }
