@@ -71,14 +71,13 @@ class LocationResourceLoader {
 	 * @return the resource
 	 * @see #isPattern(String)
 	 */
-	Resource getResource(String location) {
-		validateNonPattern(location);
-		location = StringUtils.cleanPath(location);
-		if (!ResourceUtils.isUrl(location)) {
-			location = ResourceUtils.FILE_URL_PREFIX + location;
-		}
-		return this.resourceLoader.getResource(location);
-	}
+ Resource getResource(String location) {
+ 	location = StringUtils.cleanPath(location);
+ 	if (!ResourceUtils.isUrl(location)) {
+ 		location = ResourceUtils.FILE_URL_PREFIX + location;
+ 	}
+ 	return this.resourceLoader.getResource(location);
+ }
 
 	private void validateNonPattern(String location) {
 		Assert.state(!isPattern(location), () -> String.format("Location '%s' must not be a pattern", location));
