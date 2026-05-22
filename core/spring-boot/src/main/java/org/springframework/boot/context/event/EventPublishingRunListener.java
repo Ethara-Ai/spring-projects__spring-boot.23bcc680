@@ -111,26 +111,26 @@ class EventPublishingRunListener implements SpringApplicationRunListener, Ordere
 		AvailabilityChangeEvent.publish(context, ReadinessState.ACCEPTING_TRAFFIC);
 	}
 
-	@Override
-	public void failed(@Nullable ConfigurableApplicationContext context, Throwable exception) {
-		ApplicationFailedEvent event = new ApplicationFailedEvent(this.application, this.args, context, exception);
-		if (context != null && context.isActive()) {
-			// Listeners have been registered to the application context so we should
-			// use it at this point if we can
-			context.publishEvent(event);
-		}
-		else {
-			// An inactive context may not have a multicaster so we use our multicaster to
-			// call all the context's listeners instead
-			if (context instanceof AbstractApplicationContext abstractApplicationContext) {
-				for (ApplicationListener<?> listener : abstractApplicationContext.getApplicationListeners()) {
-					this.initialMulticaster.addApplicationListener(listener);
-				}
-			}
-			this.initialMulticaster.setErrorHandler(new LoggingErrorHandler());
-			this.initialMulticaster.multicastEvent(event);
-		}
-	}
+ @Override
+ public void failed(@Nullable ConfigurableApplicationContext context, Throwable exception) {
+ 	ApplicationFailedEvent event = new ApplicationFailedEvent(this.application, this.args, context, exception);
+ 	if (context != null && !context.isActive()) {
+ 		// Listeners have been registered to the application context so we should
+ 		// use it at this point if we can
+ 		context.publishEvent(event);
+ 	}
+ 	else {
+ 		// An inactive context may not have a multicaster so we use our multicaster to
+ 		// call all the context's listeners instead
+ 		if (context instanceof AbstractApplicationContext abstractApplicationContext) {
+ 			for (ApplicationListener<?> listener : abstractApplicationContext.getApplicationListeners()) {
+ 				this.initialMulticaster.addApplicationListener(listener);
+ 			}
+ 		}
+ 		this.initialMulticaster.setErrorHandler(new LoggingErrorHandler());
+ 		this.initialMulticaster.multicastEvent(event);
+ 	}
+ }
 
 	private void multicastInitialEvent(ApplicationEvent event) {
 		refreshApplicationListeners();
