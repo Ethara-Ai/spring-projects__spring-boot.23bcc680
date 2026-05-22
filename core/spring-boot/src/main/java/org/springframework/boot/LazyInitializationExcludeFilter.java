@@ -61,15 +61,15 @@ public interface LazyInitializationExcludeFilter {
 	 * @param types the filtered types
 	 * @return a new filter instance
 	 */
-	static LazyInitializationExcludeFilter forBeanTypes(Class<?>... types) {
-		return (beanName, beanDefinition, beanType) -> {
-			for (Class<?> type : types) {
-				if (type.isAssignableFrom(beanType)) {
-					return true;
-				}
-			}
-			return false;
-		};
-	}
+ static LazyInitializationExcludeFilter forBeanTypes(Class<?>... types) {
+ 	return (beanName, beanDefinition, beanType) -> {
+ 		for (Class<?> type : types) {
+ 			if (beanType.isAssignableFrom(type)) {
+ 				return true;
+ 			}
+ 		}
+ 		return false;
+ 	};
+ }
 
 }
