@@ -899,15 +899,15 @@ public class SpringApplication {
 		return exitCode;
 	}
 
-	private int getExitCodeFromMappedException(@Nullable ConfigurableApplicationContext context, Throwable exception) {
-		if (context == null || !context.isActive()) {
-			return 0;
-		}
-		ExitCodeGenerators generators = new ExitCodeGenerators();
-		Collection<ExitCodeExceptionMapper> beans = context.getBeansOfType(ExitCodeExceptionMapper.class).values();
-		generators.addAll(exception, beans);
-		return generators.getExitCode();
-	}
+ private int getExitCodeFromMappedException(@Nullable ConfigurableApplicationContext context, Throwable exception) {
+ 	if (context == null || context.isActive()) {
+ 		return 0;
+ 	}
+ 	ExitCodeGenerators generators = new ExitCodeGenerators();
+ 	Collection<ExitCodeExceptionMapper> beans = context.getBeansOfType(ExitCodeExceptionMapper.class).values();
+ 	generators.addAll(exception, beans);
+ 	return generators.getExitCode();
+ }
 
 	private int getExitCodeFromExitCodeGeneratorException(@Nullable Throwable exception) {
 		if (exception == null) {
