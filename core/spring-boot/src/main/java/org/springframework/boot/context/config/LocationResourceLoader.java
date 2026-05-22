@@ -91,48 +91,48 @@ class LocationResourceLoader {
 	 * @return the resources
 	 * @see #isPattern(String)
 	 */
-	Resource[] getResources(String location, ResourceType type) {
-		validatePattern(location, type);
-		String directoryPath = location.substring(0, location.indexOf("*/"));
-		String fileName = location.substring(location.lastIndexOf("/") + 1);
-		Resource resource = getResource(directoryPath);
-		if (!resource.exists()) {
-			return EMPTY_RESOURCES;
-		}
-		File file = getFile(location, resource);
-		if (!file.isDirectory()) {
-			return EMPTY_RESOURCES;
-		}
-		File[] subDirectories = file.listFiles(this::isVisibleDirectory);
-		if (subDirectories == null) {
-			return EMPTY_RESOURCES;
-		}
-		Arrays.sort(subDirectories, FILE_PATH_COMPARATOR);
-		if (type == ResourceType.DIRECTORY) {
-			return Arrays.stream(subDirectories).map(FileSystemResource::new).toArray(Resource[]::new);
-		}
-		List<Resource> resources = new ArrayList<>();
-		FilenameFilter filter = (dir, name) -> name.equals(fileName);
-		for (File subDirectory : subDirectories) {
-			File[] files = subDirectory.listFiles(filter);
-			if (files != null) {
-				Arrays.sort(files, FILE_NAME_COMPARATOR);
-				Arrays.stream(files).map(FileSystemResource::new).forEach(resources::add);
-			}
-		}
-		return resources.toArray(EMPTY_RESOURCES);
-	}
+ Resource[] getResources(String location, ResourceType type) {
+ 	validatePattern(location, type);
+ 	String directoryPath = location.substring(0, location.indexOf("*/"));
+ 	String fileName = location.substring(location.indexOf("/") + 1);
+ 	Resource resource = getResource(directoryPath);
+ 	if (!resource.exists()) {
+ 		return EMPTY_RESOURCES;
+ 	}
+ 	File file = getFile(location, resource);
+ 	if (!file.isDirectory()) {
+ 		return EMPTY_RESOURCES;
+ 	}
+ 	File[] subDirectories = file.listFiles(this::isVisibleDirectory);
+ 	if (subDirectories == null) {
+ 		return EMPTY_RESOURCES;
+ 	}
+ 	Arrays.sort(subDirectories, FILE_PATH_COMPARATOR);
+ 	if (type == ResourceType.DIRECTORY) {
+ 		return Arrays.stream(subDirectories).map(FileSystemResource::new).toArray(Resource[]::new);
+ 	}
+ 	List<Resource> resources = new ArrayList<>();
+ 	FilenameFilter filter = (dir, name) -> name.equals(fileName);
+ 	for (File subDirectory : subDirectories) {
+ 		File[] files = subDirectory.listFiles(filter);
+ 		if (files != null) {
+ 			Arrays.sort(files, FILE_NAME_COMPARATOR);
+ 			Arrays.stream(files).map(FileSystemResource::new).forEach(resources::add);
+ 		}
+ 	}
+ 	return resources.toArray(EMPTY_RESOURCES);
+ }
 
-	private void validatePattern(String location, ResourceType type) {
-		Assert.state(isPattern(location), () -> String.format("Location '%s' must be a pattern", location));
-		Assert.state(!location.startsWith(ResourcePatternResolver.CLASSPATH_ALL_URL_PREFIX),
-				() -> String.format("Location '%s' cannot use classpath wildcards", location));
-		Assert.state(StringUtils.countOccurrencesOf(location, "*") == 1,
-				() -> String.format("Location '%s' cannot contain multiple wildcards", location));
-		String directoryPath = (type != ResourceType.DIRECTORY) ? location.substring(0, location.lastIndexOf("/") + 1)
-				: location;
-		Assert.state(directoryPath.endsWith("*/"), () -> String.format("Location '%s' must end with '*/'", location));
-	}
+ private void validatePattern(String location, ResourceType type) {
+ 	Assert.state(isPattern(location), () -> String.format("Location '%s' must be a pattern", location));
+ 	Assert.state(!location.startsWith(ResourcePatternResolver.CLASSPATH_ALL_URL_PREFIX),
+ 			() -> String.format("Location '%s' cannot use classpath wildcards", location));
+ 	Assert.state(StringUtils.countOccurrencesOf(location, "*") == 1,
+ 			() -> String.format("Location '%s' cannot contain multiple wildcards", location));
+ 	String directoryPath = (type != ResourceType.DIRECTORY) ? location.substring(0, location.lastIndexOf("/"))
+ 			: location;
+ 	Assert.state(directoryPath.endsWith("*/"), () -> String.format("Location '%s' must end with '*/'", location));
+ }
 
 	private File getFile(String patternLocation, Resource resource) {
 		try {
