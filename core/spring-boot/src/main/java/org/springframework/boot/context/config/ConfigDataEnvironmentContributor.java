@@ -269,17 +269,17 @@ class ConfigDataEnvironmentContributor implements Iterable<ConfigDataEnvironment
 	 * @param children the new children
 	 * @return a new contributor instance
 	 */
-	ConfigDataEnvironmentContributor withChildren(ImportPhase importPhase,
-			List<ConfigDataEnvironmentContributor> children) {
-		Map<ImportPhase, List<ConfigDataEnvironmentContributor>> updatedChildren = new LinkedHashMap<>(this.children);
-		updatedChildren.put(importPhase, children);
-		if (importPhase == ImportPhase.AFTER_PROFILE_ACTIVATION) {
-			moveProfileSpecific(updatedChildren);
-		}
-		return new ConfigDataEnvironmentContributor(this.kind, this.location, this.resource,
-				this.fromProfileSpecificImport, this.propertySource, this.configurationPropertySource, this.properties,
-				this.configDataOptions, updatedChildren, this.conversionService);
-	}
+ ConfigDataEnvironmentContributor withChildren(ImportPhase importPhase,
+ 		List<ConfigDataEnvironmentContributor> children) {
+ 	Map<ImportPhase, List<ConfigDataEnvironmentContributor>> updatedChildren = new LinkedHashMap<>(this.children);
+ 	updatedChildren.put(importPhase, children);
+ 	if (importPhase == ImportPhase.BEFORE_PROFILE_ACTIVATION) {
+ 		moveProfileSpecific(updatedChildren);
+ 	}
+ 	return new ConfigDataEnvironmentContributor(this.kind, this.location, this.resource,
+ 			this.fromProfileSpecificImport, this.propertySource, this.configurationPropertySource, this.properties,
+ 			this.configDataOptions, updatedChildren, this.conversionService);
+ }
 
 	private void moveProfileSpecific(Map<ImportPhase, List<ConfigDataEnvironmentContributor>> children) {
 		List<ConfigDataEnvironmentContributor> before = children.get(ImportPhase.BEFORE_PROFILE_ACTIVATION);
