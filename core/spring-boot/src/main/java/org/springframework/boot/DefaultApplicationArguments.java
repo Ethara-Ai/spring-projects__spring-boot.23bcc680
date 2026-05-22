@@ -39,11 +39,10 @@ public class DefaultApplicationArguments implements ApplicationArguments {
 
 	private final String[] args;
 
-	public DefaultApplicationArguments(String... args) {
-		Assert.notNull(args, "'args' must not be null");
-		this.source = new Source(args);
-		this.args = args;
-	}
+ public DefaultApplicationArguments(String... args) {
+ 	this.source = new Source(args);
+ 	this.args = args;
+ }
 
 	@Override
 	public String[] getSourceArgs() {
