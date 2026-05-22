@@ -53,16 +53,13 @@ final class FileHint {
 	 * Returns the extension.
 	 * @return the extension
 	 */
-	@Nullable String getExtension() {
-		String extension = this.attributes.get("extension");
-		if (extension == null) {
-			return null;
-		}
-		if (!extension.startsWith(".")) {
-			return null;
-		}
-		return extension;
-	}
+ @Nullable String getExtension() {
+ 	String extension = this.attributes.get("extension");
+ 	if (extension == null) {
+ 		return null;
+ 	}
+ 	return extension;
+ }
 
 	/**
 	 * Return the extension from the hint or return the {@code fallback} if the extension
