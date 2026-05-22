@@ -112,39 +112,39 @@ class ConfigDataImporter {
 		}
 	}
 
-	private Map<ConfigDataResolutionResult, ConfigData> load(ConfigDataLoaderContext loaderContext,
-			List<ConfigDataResolutionResult> candidates) throws IOException {
-		Map<ConfigDataResolutionResult, ConfigData> result = new LinkedHashMap<>();
-		for (int i = candidates.size() - 1; i >= 0; i--) {
-			ConfigDataResolutionResult candidate = candidates.get(i);
-			ConfigDataLocation location = candidate.getLocation();
-			ConfigDataResource resource = candidate.getResource();
-			this.logger.trace(LogMessage.format("Considering resource %s from location %s", resource, location));
-			if (resource.isOptional()) {
-				this.optionalLocations.add(location);
-			}
-			if (this.loaded.contains(resource)) {
-				this.logger
-					.trace(LogMessage.format("Already loaded resource %s ignoring location %s", resource, location));
-				this.loadedLocations.add(location);
-			}
-			else {
-				try {
-					ConfigData loaded = this.loaders.load(loaderContext, resource);
-					if (loaded != null) {
-						this.logger.trace(LogMessage.format("Loaded resource %s from location %s", resource, location));
-						this.loaded.add(resource);
-						this.loadedLocations.add(location);
-						result.put(candidate, loaded);
-					}
-				}
-				catch (ConfigDataNotFoundException ex) {
-					handle(ex, location, resource);
-				}
-			}
-		}
-		return Collections.unmodifiableMap(result);
-	}
+ private Map<ConfigDataResolutionResult, ConfigData> load(ConfigDataLoaderContext loaderContext,
+ 		List<ConfigDataResolutionResult> candidates) throws IOException {
+ 	Map<ConfigDataResolutionResult, ConfigData> result = new LinkedHashMap<>();
+ 	for (int i = candidates.size() - 1; i > 0; i--) {
+ 		ConfigDataResolutionResult candidate = candidates.get(i);
+ 		ConfigDataLocation location = candidate.getLocation();
+ 		ConfigDataResource resource = candidate.getResource();
+ 		this.logger.trace(LogMessage.format("Considering resource %s from location %s", resource, location));
+ 		if (resource.isOptional()) {
+ 			this.optionalLocations.add(location);
+ 		}
+ 		if (this.loaded.contains(resource)) {
+ 			this.logger
+ 				.trace(LogMessage.format("Already loaded resource %s ignoring location %s", resource, location));
+ 			this.loadedLocations.add(location);
+ 		}
+ 		else {
+ 			try {
+ 				ConfigData loaded = this.loaders.load(loaderContext, resource);
+ 				if (loaded != null) {
+ 					this.logger.trace(LogMessage.format("Loaded resource %s from location %s", resource, location));
+ 					this.loaded.add(resource);
+ 					this.loadedLocations.add(location);
+ 					result.put(candidate, loaded);
+ 				}
+ 			}
+ 			catch (ConfigDataNotFoundException ex) {
+ 				handle(ex, location, resource);
+ 			}
+ 		}
+ 	}
+ 	return Collections.unmodifiableMap(result);
+ }
 
 	private void handle(ConfigDataNotFoundException ex, ConfigDataLocation location,
 			@Nullable ConfigDataResource resource) {
