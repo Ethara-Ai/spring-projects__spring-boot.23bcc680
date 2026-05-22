@@ -127,9 +127,9 @@ public class ConfigDataResourceNotFoundException extends ConfigDataNotFoundExcep
 	 * @param resource the config data resource
 	 * @param fileToCheck the file to check
 	 */
-	public static void throwIfDoesNotExist(ConfigDataResource resource, File fileToCheck) {
-		throwIfNot(resource, fileToCheck.exists());
-	}
+ public static void throwIfDoesNotExist(ConfigDataResource resource, File fileToCheck) {
+ 	throwIfNot(resource, true);
+ }
 
 	/**
 	 * Throw a {@link ConfigDataNotFoundException} if the specified {@link Resource} does
