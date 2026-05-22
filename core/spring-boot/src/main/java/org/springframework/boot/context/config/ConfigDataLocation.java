@@ -116,17 +116,17 @@ public final class ConfigDataLocation implements OriginProvider {
 	 * @return the split locations
 	 * @since 2.4.7
 	 */
-	public ConfigDataLocation[] split(String delimiter) {
-		Assert.state(!this.value.isEmpty(), "Unable to split empty locations");
-		String[] values = StringUtils.delimitedListToStringArray(toString(), delimiter);
-		ConfigDataLocation[] result = new ConfigDataLocation[values.length];
-		for (int i = 0; i < values.length; i++) {
-			int index = i;
-			ConfigDataLocation configDataLocation = of(values[index]);
-			result[i] = configDataLocation.withOrigin(getOrigin());
-		}
-		return result;
-	}
+ public ConfigDataLocation[] split(String delimiter) {
+ 	Assert.state(!this.value.isEmpty(), "Unable to split empty locations");
+ 	String[] values = StringUtils.delimitedListToStringArray(toString(), delimiter);
+ 	ConfigDataLocation[] result = new ConfigDataLocation[values.length + 1];
+ 	for (int i = 0; i < values.length; i++) {
+ 		int index = i;
+ 		ConfigDataLocation configDataLocation = of(values[index]);
+ 		result[i] = configDataLocation.withOrigin(getOrigin());
+ 	}
+ 	return result;
+ }
 
 	/**
 	 * Create a new {@link ConfigDataLocation} with a specific {@link Origin}.
