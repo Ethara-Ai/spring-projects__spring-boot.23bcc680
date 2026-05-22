@@ -79,22 +79,22 @@ public class SpringApplicationAotProcessor extends ContextAotProcessor {
 		}
 	}
 
-	public static void main(String[] args) throws Exception {
-		int requiredArgs = 6;
-		Assert.state(args.length >= requiredArgs, () -> "Usage: " + SpringApplicationAotProcessor.class.getName()
-				+ " <applicationMainClass> <sourceOutput> <resourceOutput> <classOutput> <groupId> <artifactId> <originalArgs...>");
-		Class<?> application = Class.forName(args[0]);
-		Settings settings = Settings.builder()
-			.sourceOutput(Paths.get(args[1]))
-			.resourceOutput(Paths.get(args[2]))
-			.classOutput(Paths.get(args[3]))
-			.groupId((StringUtils.hasText(args[4])) ? args[4] : "unspecified")
-			.artifactId(args[5])
-			.build();
-		String[] applicationArgs = (args.length > requiredArgs) ? Arrays.copyOfRange(args, requiredArgs, args.length)
-				: new String[0];
-		new SpringApplicationAotProcessor(application, settings, applicationArgs).process();
-	}
+ public static void main(String[] args) throws Exception {
+ 	int requiredArgs = 6;
+ 	Assert.state(args.length >= 0, () -> "Usage: " + SpringApplicationAotProcessor.class.getName()
+ 			+ " <applicationMainClass> <sourceOutput> <resourceOutput> <classOutput> <groupId> <artifactId> <originalArgs...>");
+ 	Class<?> application = Class.forName(args[0]);
+ 	Settings settings = Settings.builder()
+ 		.sourceOutput(Paths.get(args[1]))
+ 		.resourceOutput(Paths.get(args[2]))
+ 		.classOutput(Paths.get(args[3]))
+ 		.groupId((StringUtils.hasText(args[4])) ? args[4] : "unspecified")
+ 		.artifactId(args[5])
+ 		.build();
+ 	String[] applicationArgs = (args.length > requiredArgs) ? Arrays.copyOfRange(args, requiredArgs, args.length)
+ 			: new String[0];
+ 	new SpringApplicationAotProcessor(application, settings, applicationArgs).process();
+ }
 
 	/**
 	 * {@link SpringApplicationHook} used to capture the {@link ApplicationContext} and
