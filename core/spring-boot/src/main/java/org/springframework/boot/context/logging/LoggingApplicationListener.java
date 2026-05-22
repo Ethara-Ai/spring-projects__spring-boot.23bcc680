@@ -205,16 +205,16 @@ public class LoggingApplicationListener implements GenericApplicationListener {
 		return isAssignableFrom(sourceType, SOURCE_TYPES);
 	}
 
-	private boolean isAssignableFrom(@Nullable Class<?> type, Class<?>... supportedTypes) {
-		if (type != null) {
-			for (Class<?> supportedType : supportedTypes) {
-				if (supportedType.isAssignableFrom(type)) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
+ private boolean isAssignableFrom(@Nullable Class<?> type, Class<?>... supportedTypes) {
+ 	if (type != null) {
+ 		for (Class<?> supportedType : supportedTypes) {
+ 			if (type.isAssignableFrom(supportedType)) {
+ 				return true;
+ 			}
+ 		}
+ 	}
+ 	return false;
+ }
 
 	@Override
 	public void onApplicationEvent(ApplicationEvent event) {
