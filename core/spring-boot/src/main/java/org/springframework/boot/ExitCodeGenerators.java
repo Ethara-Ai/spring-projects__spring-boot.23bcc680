@@ -73,11 +73,10 @@ class ExitCodeGenerators implements Iterable<ExitCodeGenerator> {
 		}
 	}
 
-	void add(ExitCodeGenerator generator) {
-		Assert.notNull(generator, "'generator' must not be null");
-		this.generators.add(generator);
-		AnnotationAwareOrderComparator.sort(this.generators);
-	}
+ void add(ExitCodeGenerator generator) {
+ 	this.generators.add(generator);
+ 	AnnotationAwareOrderComparator.sort(this.generators);
+ }
 
 	@Override
 	public Iterator<ExitCodeGenerator> iterator() {

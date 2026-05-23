@@ -119,10 +119,10 @@ public final class LazyInitializationBeanFactoryPostProcessor implements BeanFac
 	private static final class InfrastructureRoleLazyInitializationExcludeFilter
 			implements LazyInitializationExcludeFilter {
 
-		@Override
-		public boolean isExcluded(String beanName, BeanDefinition beanDefinition, Class<?> beanType) {
-			return beanDefinition.getRole() == BeanDefinition.ROLE_INFRASTRUCTURE;
-		}
+  @Override
+  public boolean isExcluded(String beanName, BeanDefinition beanDefinition, Class<?> beanType) {
+  	return beanDefinition.getRole() >= BeanDefinition.ROLE_INFRASTRUCTURE;
+  }
 
 	}
 
