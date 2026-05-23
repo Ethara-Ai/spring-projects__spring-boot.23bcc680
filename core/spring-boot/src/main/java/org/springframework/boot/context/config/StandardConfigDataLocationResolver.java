@@ -246,14 +246,14 @@ public class StandardConfigDataLocationResolver
 						+ "check the location prefix if a different resolver is expected");
 	}
 
-	private @Nullable String getLoadableFileExtension(PropertySourceLoader loader, String file) {
-		for (String fileExtension : loader.getFileExtensions()) {
-			if (StringUtils.endsWithIgnoreCase(file, fileExtension)) {
-				return fileExtension;
-			}
-		}
-		return null;
-	}
+ private @Nullable String getLoadableFileExtension(PropertySourceLoader loader, String file) {
+ 	for (String fileExtension : loader.getFileExtensions()) {
+ 		if (StringUtils.endsWithIgnoreCase(file, fileExtension)) {
+ 			return fileExtension;
+ 		}
+ 	}
+ 	return null;
+ }
 
 	private boolean isDirectory(String resourceLocation) {
 		return resourceLocation.endsWith("/") || resourceLocation.endsWith(File.separator);
@@ -296,20 +296,20 @@ public class StandardConfigDataLocationResolver
 				: Collections.singleton(new StandardConfigDataResource(reference, resource, true));
 	}
 
-	private Set<StandardConfigDataResource> resolvePatternEmptyDirectories(StandardConfigDataReference reference) {
-		String directory = reference.getDirectory();
-		Assert.state(directory != null, "'directory' must not be null");
-		Resource[] subdirectories = this.resourceLoader.getResources(directory, ResourceType.DIRECTORY);
-		ConfigDataLocation location = reference.getConfigDataLocation();
-		if (!location.isOptional() && ObjectUtils.isEmpty(subdirectories)) {
-			String message = String.format("Config data location '%s' contains no subdirectories", location);
-			throw new ConfigDataLocationNotFoundException(location, message, null);
-		}
-		return Arrays.stream(subdirectories)
-			.filter(Resource::exists)
-			.map((resource) -> new StandardConfigDataResource(reference, resource, true))
-			.collect(Collectors.toCollection(LinkedHashSet::new));
-	}
+ private Set<StandardConfigDataResource> resolvePatternEmptyDirectories(StandardConfigDataReference reference) {
+ 	String directory = reference.getDirectory();
+ 	Assert.state(directory != null, "'directory' must not be null");
+ 	Resource[] subdirectories = this.resourceLoader.getResources(directory, ResourceType.DIRECTORY);
+ 	ConfigDataLocation location = reference.getConfigDataLocation();
+ 	if (location.isOptional() && ObjectUtils.isEmpty(subdirectories)) {
+ 		String message = String.format("Config data location '%s' contains no subdirectories", location);
+ 		throw new ConfigDataLocationNotFoundException(location, message, null);
+ 	}
+ 	return Arrays.stream(subdirectories)
+ 		.filter(Resource::exists)
+ 		.map((resource) -> new StandardConfigDataResource(reference, resource, true))
+ 		.collect(Collectors.toCollection(LinkedHashSet::new));
+ }
 
 	private List<StandardConfigDataResource> resolve(StandardConfigDataReference reference) {
 		if (!this.resourceLoader.isPattern(reference.getResourceLocation())) {
