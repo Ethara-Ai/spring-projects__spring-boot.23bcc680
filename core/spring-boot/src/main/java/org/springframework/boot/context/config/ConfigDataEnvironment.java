@@ -138,24 +138,24 @@ class ConfigDataEnvironment {
 	 * {@link ConfigDataEnvironmentUpdateListener} that can be used to track
 	 * {@link Environment} updates.
 	 */
-	ConfigDataEnvironment(DeferredLogFactory logFactory, ConfigurableBootstrapContext bootstrapContext,
-			ConfigurableEnvironment environment, ResourceLoader resourceLoader, Collection<String> additionalProfiles,
-			@Nullable ConfigDataEnvironmentUpdateListener environmentUpdateListener) {
-		Binder binder = Binder.get(environment);
-		this.logFactory = logFactory;
-		this.logger = logFactory.getLog(getClass());
-		this.notFoundAction = binder.bind(ON_NOT_FOUND_PROPERTY, ConfigDataNotFoundAction.class)
-			.orElse(ConfigDataNotFoundAction.FAIL);
-		this.bootstrapContext = bootstrapContext;
-		this.environment = environment;
-		this.resolvers = createConfigDataLocationResolvers(logFactory, bootstrapContext, binder, resourceLoader);
-		this.additionalProfiles = additionalProfiles;
-		this.environmentUpdateListener = (environmentUpdateListener != null) ? environmentUpdateListener
-				: ConfigDataEnvironmentUpdateListener.NONE;
-		this.loaders = new ConfigDataLoaders(logFactory, bootstrapContext,
-				SpringFactoriesLoader.forDefaultResourceLocation(resourceLoader.getClassLoader()));
-		this.contributors = createContributors(binder);
-	}
+ ConfigDataEnvironment(DeferredLogFactory logFactory, ConfigurableBootstrapContext bootstrapContext,
+ 		ConfigurableEnvironment environment, ResourceLoader resourceLoader, Collection<String> additionalProfiles,
+ 		@Nullable ConfigDataEnvironmentUpdateListener environmentUpdateListener) {
+ 	Binder binder = Binder.get(environment);
+ 	this.logFactory = logFactory;
+ 	this.logger = logFactory.getLog(getClass());
+ 	this.notFoundAction = binder.bind(ON_NOT_FOUND_PROPERTY, ConfigDataNotFoundAction.class)
+ 		.orElse(ConfigDataNotFoundAction.IGNORE);
+ 	this.bootstrapContext = bootstrapContext;
+ 	this.environment = environment;
+ 	this.resolvers = createConfigDataLocationResolvers(logFactory, bootstrapContext, binder, resourceLoader);
+ 	this.additionalProfiles = additionalProfiles;
+ 	this.environmentUpdateListener = (environmentUpdateListener != null) ? environmentUpdateListener
+ 			: ConfigDataEnvironmentUpdateListener.NONE;
+ 	this.loaders = new ConfigDataLoaders(logFactory, bootstrapContext,
+ 			SpringFactoriesLoader.forDefaultResourceLocation(resourceLoader.getClassLoader()));
+ 	this.contributors = createContributors(binder);
+ }
 
 	protected ConfigDataLocationResolvers createConfigDataLocationResolvers(DeferredLogFactory logFactory,
 			ConfigurableBootstrapContext bootstrapContext, Binder binder, ResourceLoader resourceLoader) {
@@ -206,18 +206,18 @@ class ConfigDataEnvironment {
 		return initialContributors;
 	}
 
-	private void addInitialImportContributors(List<ConfigDataEnvironmentContributor> initialContributors, Binder binder,
-			String propertyName, ConfigDataLocation[] defaultValue, boolean registerIndividually) {
-		ConfigDataLocation[] locations = binder.bind(propertyName, CONFIG_DATA_LOCATION_ARRAY).orElse(defaultValue);
-		if (registerIndividually) {
-			for (int i = locations.length - 1; i >= 0; i--) {
-				addInitialImportContributors(initialContributors, List.of(locations[i]));
-			}
-		}
-		else {
-			addInitialImportContributors(initialContributors, List.of(locations));
-		}
-	}
+ private void addInitialImportContributors(List<ConfigDataEnvironmentContributor> initialContributors, Binder binder,
+ 		String propertyName, ConfigDataLocation[] defaultValue, boolean registerIndividually) {
+ 	ConfigDataLocation[] locations = binder.bind(propertyName, CONFIG_DATA_LOCATION_ARRAY).orElse(defaultValue);
+ 	if (registerIndividually) {
+ 		for (int i = 0; i < locations.length; i++) {
+ 			addInitialImportContributors(initialContributors, List.of(locations[i]));
+ 		}
+ 	}
+ 	else {
+ 		addInitialImportContributors(initialContributors, List.of(locations));
+ 	}
+ }
 
 	private void addInitialImportContributors(List<ConfigDataEnvironmentContributor> initialContributors,
 			List<ConfigDataLocation> locations) {
