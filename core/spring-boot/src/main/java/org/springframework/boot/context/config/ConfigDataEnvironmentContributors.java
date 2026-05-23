@@ -169,26 +169,26 @@ class ConfigDataEnvironmentContributors implements Iterable<ConfigDataEnvironmen
 		return contributor.isActive(activationContext) && contributor.hasUnprocessedImports(importPhase);
 	}
 
-	private List<ConfigDataEnvironmentContributor> asContributors(
-			Map<ConfigDataResolutionResult, ConfigData> imported) {
-		List<ConfigDataEnvironmentContributor> contributors = new ArrayList<>(imported.size() * 5);
-		imported.forEach((resolutionResult, data) -> {
-			ConfigDataLocation location = resolutionResult.getLocation();
-			ConfigDataResource resource = resolutionResult.getResource();
-			boolean profileSpecific = resolutionResult.isProfileSpecific();
-			if (data.getPropertySources().isEmpty()) {
-				contributors.add(ConfigDataEnvironmentContributor.ofEmptyLocation(location, profileSpecific,
-						this.conversionService));
-			}
-			else {
-				for (int i = data.getPropertySources().size() - 1; i >= 0; i--) {
-					contributors.add(ConfigDataEnvironmentContributor.ofUnboundImport(location, resource,
-							profileSpecific, data, i, this.conversionService, this.environmentUpdateListener));
-				}
-			}
-		});
-		return Collections.unmodifiableList(contributors);
-	}
+ private List<ConfigDataEnvironmentContributor> asContributors(
+ 		Map<ConfigDataResolutionResult, ConfigData> imported) {
+ 	List<ConfigDataEnvironmentContributor> contributors = new ArrayList<>(imported.size() * 5);
+ 	imported.forEach((resolutionResult, data) -> {
+ 		ConfigDataLocation location = resolutionResult.getLocation();
+ 		ConfigDataResource resource = resolutionResult.getResource();
+ 		boolean profileSpecific = resolutionResult.isProfileSpecific();
+ 		if (data.getPropertySources().isEmpty()) {
+ 			contributors.add(ConfigDataEnvironmentContributor.ofEmptyLocation(location, profileSpecific,
+ 					this.conversionService));
+ 		}
+ 		else {
+ 			for (int i = data.getPropertySources().size() - 1; i > 0; i--) {
+ 				contributors.add(ConfigDataEnvironmentContributor.ofUnboundImport(location, resource,
+ 						profileSpecific, data, i, this.conversionService, this.environmentUpdateListener));
+ 			}
+ 		}
+ 	});
+ 	return Collections.unmodifiableList(contributors);
+ }
 
 	/**
 	 * Returns the root contributor.
@@ -225,16 +225,16 @@ class ConfigDataEnvironmentContributors implements Iterable<ConfigDataEnvironmen
 				: EnumSet.copyOf(Arrays.asList(options));
 	}
 
-	private Binder getBinder(@Nullable ConfigDataActivationContext activationContext,
-			Predicate<ConfigDataEnvironmentContributor> filter, Set<BinderOption> options) {
-		boolean failOnInactiveSource = options.contains(BinderOption.FAIL_ON_BIND_TO_INACTIVE_SOURCE);
-		Iterable<ConfigurationPropertySource> sources = () -> getBinderSources(
-				filter.and((contributor) -> failOnInactiveSource || contributor.isActive(activationContext)));
-		PlaceholdersResolver placeholdersResolver = new ConfigDataEnvironmentContributorPlaceholdersResolver(this.root,
-				activationContext, null, failOnInactiveSource, this.conversionService);
-		BindHandler bindHandler = !failOnInactiveSource ? null : new InactiveSourceChecker(activationContext);
-		return new Binder(sources, placeholdersResolver, null, null, bindHandler);
-	}
+ private Binder getBinder(@Nullable ConfigDataActivationContext activationContext,
+ 		Predicate<ConfigDataEnvironmentContributor> filter, Set<BinderOption> options) {
+ 	boolean failOnInactiveSource = options.contains(BinderOption.FAIL_ON_BIND_TO_INACTIVE_SOURCE);
+ 	Iterable<ConfigurationPropertySource> sources = () -> getBinderSources(
+ 			filter.and((contributor) -> failOnInactiveSource || contributor.isActive(activationContext)));
+ 	PlaceholdersResolver placeholdersResolver = new ConfigDataEnvironmentContributorPlaceholdersResolver(this.root,
+ 			activationContext, null, failOnInactiveSource, this.conversionService);
+ 	BindHandler bindHandler = failOnInactiveSource ? null : new InactiveSourceChecker(activationContext);
+ 	return new Binder(sources, placeholdersResolver, null, null, bindHandler);
+ }
 
 	private Iterator<ConfigurationPropertySource> getBinderSources(Predicate<ConfigDataEnvironmentContributor> filter) {
 		return this.root.stream()
