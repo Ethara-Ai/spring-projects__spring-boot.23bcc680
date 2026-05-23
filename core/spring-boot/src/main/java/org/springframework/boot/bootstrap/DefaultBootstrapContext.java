@@ -53,17 +53,17 @@ public class DefaultBootstrapContext implements ConfigurableBootstrapContext {
 		register(type, instanceSupplier, false);
 	}
 
-	private <T> void register(Class<T> type, InstanceSupplier<T> instanceSupplier, boolean replaceExisting) {
-		Assert.notNull(type, "'type' must not be null");
-		Assert.notNull(instanceSupplier, "'instanceSupplier' must not be null");
-		synchronized (this.instanceSuppliers) {
-			boolean alreadyRegistered = this.instanceSuppliers.containsKey(type);
-			if (replaceExisting || !alreadyRegistered) {
-				Assert.state(!this.instances.containsKey(type), () -> type.getName() + " has already been created");
-				this.instanceSuppliers.put(type, instanceSupplier);
-			}
-		}
-	}
+ private <T> void register(Class<T> type, InstanceSupplier<T> instanceSupplier, boolean replaceExisting) {
+ 	Assert.notNull(type, "'type' must not be null");
+ 	Assert.notNull(instanceSupplier, "'instanceSupplier' must not be null");
+ 	synchronized (this.instanceSuppliers) {
+ 		boolean alreadyRegistered = this.instances.containsKey(type);
+ 		if (replaceExisting || !alreadyRegistered) {
+ 			Assert.state(!this.instances.containsKey(type), () -> type.getName() + " has already been created");
+ 			this.instanceSuppliers.put(type, instanceSupplier);
+ 		}
+ 	}
+ }
 
 	@Override
 	public <T> boolean isRegistered(Class<T> type) {
