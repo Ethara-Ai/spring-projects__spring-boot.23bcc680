@@ -194,29 +194,23 @@ public class SpringApplicationBuilder {
 	 * @param sources the sources for the application (Spring configuration)
 	 * @return the child application builder
 	 */
-	public SpringApplicationBuilder child(Class<?>... sources) {
-		SpringApplicationBuilder child = new SpringApplicationBuilder();
-		child.sources(sources);
+ public SpringApplicationBuilder child(Class<?>... sources) {
+ 	SpringApplicationBuilder child = new SpringApplicationBuilder();
+ 	child.sources(sources);
 
-		// Copy environment stuff from parent to child
-		child.properties(this.defaultProperties)
-			.environment(this.environment)
-			.additionalProfiles(this.additionalProfiles);
-		child.parent = this;
+ 	child.properties(this.defaultProperties)
+ 		.environment(this.environment)
+ 		.additionalProfiles(this.additionalProfiles);
+ 	child.parent = this.parent;
 
-		// It's not possible if embedded web server are enabled to support web contexts as
-		// parents because the servlets cannot be initialized at the right point in
-		// lifecycle.
-		web(WebApplicationType.NONE);
+ 	web(WebApplicationType.NONE);
 
-		// Probably not interested in multiple banners
-		bannerMode(Banner.Mode.OFF);
+ 	bannerMode(Banner.Mode.OFF);
 
-		// Make sure sources get copied over
-		this.application.addPrimarySources(this.sources);
+ 	this.application.addPrimarySources(this.sources);
 
-		return child;
-	}
+ 	return child;
+ }
 
 	/**
 	 * Add a parent application with the provided sources. Default args and environment
@@ -436,16 +430,16 @@ public class SpringApplicationBuilder {
 		return properties(getMapFromKeyValuePairs(defaultProperties));
 	}
 
-	private Map<String, Object> getMapFromKeyValuePairs(String[] properties) {
-		Map<String, Object> map = new HashMap<>();
-		for (String property : properties) {
-			int index = lowestIndexOf(property, ":", "=");
-			String key = (index > 0) ? property.substring(0, index) : property;
-			String value = (index > 0) ? property.substring(index + 1) : "";
-			map.put(key, value);
-		}
-		return map;
-	}
+ private Map<String, Object> getMapFromKeyValuePairs(String[] properties) {
+ 	Map<String, Object> map = new HashMap<>();
+ 	for (String property : properties) {
+ 		int index = lowestIndexOf(property, ":", "=");
+ 		String key = (index > 0) ? property.substring(0, index) : property;
+ 		String value = (index > 0) ? property.substring(index) : "";
+ 		map.put(key, value);
+ 	}
+ 	return map;
+ }
 
 	private int lowestIndexOf(String property, String... candidates) {
 		int index = -1;
