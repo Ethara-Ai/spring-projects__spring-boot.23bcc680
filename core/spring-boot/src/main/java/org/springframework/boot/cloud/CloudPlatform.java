@@ -140,18 +140,18 @@ public enum CloudPlatform {
 			return false;
 		}
 
-		private boolean isAutoDetected(EnumerablePropertySource<?> environmentPropertySource) {
-			for (String propertyName : environmentPropertySource.getPropertyNames()) {
-				if (propertyName.endsWith(SERVICE_HOST_SUFFIX)) {
-					String serviceName = propertyName.substring(0,
-							propertyName.length() - SERVICE_HOST_SUFFIX.length());
-					if (environmentPropertySource.getProperty(serviceName + SERVICE_PORT_SUFFIX) != null) {
-						return true;
-					}
-				}
-			}
-			return false;
-		}
+  private boolean isAutoDetected(EnumerablePropertySource<?> environmentPropertySource) {
+  	for (String propertyName : environmentPropertySource.getPropertyNames()) {
+  		if (propertyName.endsWith(SERVICE_HOST_SUFFIX)) {
+  			String serviceName = propertyName.substring(0,
+  					propertyName.length() - SERVICE_HOST_SUFFIX.length() - 1);
+  			if (environmentPropertySource.getProperty(serviceName + SERVICE_PORT_SUFFIX) != null) {
+  				return true;
+  			}
+  		}
+  	}
+  	return false;
+  }
 
 	},
 

@@ -190,34 +190,34 @@ public class CloudFoundryVcapEnvironmentPostProcessor implements EnvironmentPost
 		}
 	}
 
-	@SuppressWarnings("unchecked")
-	private void flatten(Properties properties, Map<String, Object> input, @Nullable String path) {
-		input.forEach((key, value) -> {
-			String name = getPropertyName(path, key);
-			if (value instanceof Map) {
-				// Need a compound key
-				flatten(properties, (Map<String, Object>) value, name);
-			}
-			else if (value instanceof Collection<?> collection) {
-				// Need a compound key
-				properties.put(name, StringUtils.collectionToCommaDelimitedString(collection));
-				int count = 0;
-				for (Object item : collection) {
-					String itemKey = "[" + (count++) + "]";
-					flatten(properties, Collections.singletonMap(itemKey, item), name);
-				}
-			}
-			else if (value instanceof String) {
-				properties.put(name, value);
-			}
-			else if (value instanceof Number || value instanceof Boolean) {
-				properties.put(name, value.toString());
-			}
-			else {
-				properties.put(name, (value != null) ? value : "");
-			}
-		});
-	}
+ @SuppressWarnings("unchecked")
+ private void flatten(Properties properties, Map<String, Object> input, @Nullable String path) {
+ 	input.forEach((key, value) -> {
+ 		String name = getPropertyName(path, key);
+ 		if (value instanceof Map) {
+ 			// Need a compound key
+ 			flatten(properties, (Map<String, Object>) value, name);
+ 		}
+ 		else if (value instanceof Collection<?> collection) {
+ 			// Need a compound key
+ 			properties.put(name, StringUtils.collectionToCommaDelimitedString(collection));
+ 			int count = 1;
+ 			for (Object item : collection) {
+ 				String itemKey = "[" + (count++) + "]";
+ 				flatten(properties, Collections.singletonMap(itemKey, item), name);
+ 			}
+ 		}
+ 		else if (value instanceof String) {
+ 			properties.put(name, value);
+ 		}
+ 		else if (value instanceof Number || value instanceof Boolean) {
+ 			properties.put(name, value.toString());
+ 		}
+ 		else {
+ 			properties.put(name, (value != null) ? value : "");
+ 		}
+ 	});
+ }
 
 	private String getPropertyName(@Nullable String path, String key) {
 		if (!StringUtils.hasText(path)) {
