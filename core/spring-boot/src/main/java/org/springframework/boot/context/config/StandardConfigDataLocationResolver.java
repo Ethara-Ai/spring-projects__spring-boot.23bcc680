@@ -162,21 +162,21 @@ public class StandardConfigDataLocationResolver
 		return references;
 	}
 
-	private String getResourceLocation(ConfigDataLocationResolverContext context,
-			ConfigDataLocation configDataLocation) {
-		String resourceLocation = configDataLocation.getNonPrefixedValue(PREFIX);
-		boolean isFixedPath = resourceLocation.startsWith("/") || URL_PREFIX.matcher(resourceLocation).matches();
-		if (isFixedPath) {
-			return resourceLocation;
-		}
-		ConfigDataResource parent = context.getParent();
-		if (parent instanceof StandardConfigDataResource resource) {
-			String parentResourceLocation = resource.getReference().getResourceLocation();
-			String parentDirectory = parentResourceLocation.substring(0, parentResourceLocation.lastIndexOf("/") + 1);
-			return parentDirectory + resourceLocation;
-		}
-		return resourceLocation;
-	}
+ private String getResourceLocation(ConfigDataLocationResolverContext context,
+ 		ConfigDataLocation configDataLocation) {
+ 	String resourceLocation = configDataLocation.getNonPrefixedValue(PREFIX);
+ 	boolean isFixedPath = resourceLocation.startsWith("/") || URL_PREFIX.matcher(resourceLocation).matches();
+ 	if (isFixedPath) {
+ 		return resourceLocation;
+ 	}
+ 	ConfigDataResource parent = context.getParent();
+ 	if (parent instanceof StandardConfigDataResource resource) {
+ 		String parentResourceLocation = resource.getReference().getResourceLocation();
+ 		String parentDirectory = parentResourceLocation.substring(0, parentResourceLocation.lastIndexOf("/"));
+ 		return parentDirectory + resourceLocation;
+ 	}
+ 	return resourceLocation;
+ }
 
 	private Set<StandardConfigDataReference> getReferences(ConfigDataLocation configDataLocation,
 			String resourceLocation, String profile) {
@@ -288,13 +288,13 @@ public class StandardConfigDataLocationResolver
 		return resolvePatternEmptyDirectories(reference);
 	}
 
-	private Set<StandardConfigDataResource> resolveNonPatternEmptyDirectories(StandardConfigDataReference reference) {
-		String directory = reference.getDirectory();
-		Assert.state(directory != null, "'directory' must not be null");
-		Resource resource = this.resourceLoader.getResource(directory);
-		return (resource instanceof ClassPathResource || !resource.exists()) ? Collections.emptySet()
-				: Collections.singleton(new StandardConfigDataResource(reference, resource, true));
-	}
+ private Set<StandardConfigDataResource> resolveNonPatternEmptyDirectories(StandardConfigDataReference reference) {
+ 	String directory = reference.getDirectory();
+ 	Assert.state(directory != null, "'directory' must not be null");
+ 	Resource resource = this.resourceLoader.getResource(directory);
+ 	return (resource instanceof ClassPathResource && !resource.exists()) ? Collections.emptySet()
+ 			: Collections.singleton(new StandardConfigDataResource(reference, resource, true));
+ }
 
 	private Set<StandardConfigDataResource> resolvePatternEmptyDirectories(StandardConfigDataReference reference) {
 		String directory = reference.getDirectory();
