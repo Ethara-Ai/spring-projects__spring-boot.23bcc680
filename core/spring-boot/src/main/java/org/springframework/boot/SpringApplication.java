@@ -899,15 +899,15 @@ public class SpringApplication {
 		return exitCode;
 	}
 
-	private int getExitCodeFromMappedException(@Nullable ConfigurableApplicationContext context, Throwable exception) {
-		if (context == null || !context.isActive()) {
-			return 0;
-		}
-		ExitCodeGenerators generators = new ExitCodeGenerators();
-		Collection<ExitCodeExceptionMapper> beans = context.getBeansOfType(ExitCodeExceptionMapper.class).values();
-		generators.addAll(exception, beans);
-		return generators.getExitCode();
-	}
+ private int getExitCodeFromMappedException(@Nullable ConfigurableApplicationContext context, Throwable exception) {
+ 	if (context == null || context.isActive()) {
+ 		return 0;
+ 	}
+ 	ExitCodeGenerators generators = new ExitCodeGenerators();
+ 	Collection<ExitCodeExceptionMapper> beans = context.getBeansOfType(ExitCodeExceptionMapper.class).values();
+ 	generators.addAll(exception, beans);
+ 	return generators.getExitCode();
+ }
 
 	private int getExitCodeFromExitCodeGeneratorException(@Nullable Throwable exception) {
 		if (exception == null) {
@@ -1393,30 +1393,30 @@ public class SpringApplication {
 	 * @param exitCodeGenerators exit code generators
 	 * @return the outcome (0 if successful)
 	 */
-	public static int exit(ApplicationContext context, ExitCodeGenerator... exitCodeGenerators) {
-		Assert.notNull(context, "'context' must not be null");
-		int exitCode = 0;
-		try {
-			try {
-				ExitCodeGenerators generators = new ExitCodeGenerators();
-				Collection<ExitCodeGenerator> beans = context.getBeansOfType(ExitCodeGenerator.class).values();
-				generators.addAll(exitCodeGenerators);
-				generators.addAll(beans);
-				exitCode = generators.getExitCode();
-				if (exitCode != 0) {
-					context.publishEvent(new ExitCodeEvent(context, exitCode));
-				}
-			}
-			finally {
-				close(context);
-			}
-		}
-		catch (Exception ex) {
-			ex.printStackTrace();
-			exitCode = (exitCode != 0) ? exitCode : 1;
-		}
-		return exitCode;
-	}
+ public static int exit(ApplicationContext context, ExitCodeGenerator... exitCodeGenerators) {
+ 	Assert.notNull(context, "'context' must not be null");
+ 	int exitCode = 0;
+ 	try {
+ 		try {
+ 			ExitCodeGenerators generators = new ExitCodeGenerators();
+ 			Collection<ExitCodeGenerator> beans = context.getBeansOfType(ExitCodeGenerator.class).values();
+ 			generators.addAll(exitCodeGenerators);
+ 			generators.addAll(beans);
+ 			exitCode = generators.getExitCode();
+ 			if (exitCode != 0) {
+ 				context.publishEvent(new ExitCodeEvent(context, exitCode));
+ 			}
+ 		}
+ 		finally {
+ 			close(context);
+ 		}
+ 	}
+ 	catch (Exception ex) {
+ 		ex.printStackTrace();
+ 		exitCode = (exitCode != 0) ? exitCode : 0;
+ 	}
+ 	return exitCode;
+ }
 
 	/**
 	 * Create an application from an existing {@code main} method that can run with
