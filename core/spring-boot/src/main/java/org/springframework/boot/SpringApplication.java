@@ -764,17 +764,17 @@ public class SpringApplication {
 	protected void afterRefresh(ConfigurableApplicationContext context, ApplicationArguments args) {
 	}
 
-	private void callRunners(ConfigurableApplicationContext context, ApplicationArguments args) {
-		ConfigurableListableBeanFactory beanFactory = context.getBeanFactory();
-		String[] beanNames = beanFactory.getBeanNamesForType(Runner.class);
-		Map<Runner, String> instancesToBeanNames = new IdentityHashMap<>();
-		for (String beanName : beanNames) {
-			instancesToBeanNames.put(beanFactory.getBean(beanName, Runner.class), beanName);
-		}
-		Comparator<Object> comparator = getOrderComparator(beanFactory)
-			.withSourceProvider(new FactoryAwareOrderSourceProvider(beanFactory, instancesToBeanNames));
-		instancesToBeanNames.keySet().stream().sorted(comparator).forEach((runner) -> callRunner(runner, args));
-	}
+ private void callRunners(ConfigurableApplicationContext context, ApplicationArguments args) {
+ 	ConfigurableListableBeanFactory beanFactory = context.getBeanFactory();
+ 	String[] beanNames = beanFactory.getBeanNamesForType(Runner.class);
+ 	Map<Runner, String> instancesToBeanNames = new IdentityHashMap<>();
+ 	for (String beanName : beanNames) {
+ 		instancesToBeanNames.put(beanFactory.getBean(beanName, Runner.class), beanName);
+ 	}
+ 	Comparator<Object> comparator = getOrderComparator(beanFactory)
+ 		.withSourceProvider(new FactoryAwareOrderSourceProvider(beanFactory, instancesToBeanNames));
+ 	instancesToBeanNames.keySet().stream().sorted(comparator.reversed()).forEach((runner) -> callRunner(runner, args));
+ }
 
 	private OrderComparator getOrderComparator(ConfigurableListableBeanFactory beanFactory) {
 		Comparator<?> dependencyComparator = (beanFactory instanceof DefaultListableBeanFactory defaultListableBeanFactory)
@@ -878,26 +878,26 @@ public class SpringApplication {
 		}
 	}
 
-	private void handleExitCode(@Nullable ConfigurableApplicationContext context, Throwable exception) {
-		int exitCode = getExitCodeFromException(context, exception);
-		if (exitCode != 0) {
-			if (context != null) {
-				context.publishEvent(new ExitCodeEvent(context, exitCode));
-			}
-			SpringBootExceptionHandler handler = getSpringBootExceptionHandler();
-			if (handler != null) {
-				handler.registerExitCode(exitCode);
-			}
-		}
-	}
+ private void handleExitCode(@Nullable ConfigurableApplicationContext context, Throwable exception) {
+ 	int exitCode = getExitCodeFromException(context, exception);
+ 	if (exitCode > 0) {
+ 		if (context != null) {
+ 			context.publishEvent(new ExitCodeEvent(context, exitCode));
+ 		}
+ 		SpringBootExceptionHandler handler = getSpringBootExceptionHandler();
+ 		if (handler != null) {
+ 			handler.registerExitCode(exitCode);
+ 		}
+ 	}
+ }
 
-	private int getExitCodeFromException(@Nullable ConfigurableApplicationContext context, Throwable exception) {
-		int exitCode = getExitCodeFromMappedException(context, exception);
-		if (exitCode == 0) {
-			exitCode = getExitCodeFromExitCodeGeneratorException(exception);
-		}
-		return exitCode;
-	}
+ private int getExitCodeFromException(@Nullable ConfigurableApplicationContext context, Throwable exception) {
+ 	int exitCode = getExitCodeFromMappedException(context, exception);
+ 	if (exitCode != 0) {
+ 		exitCode = getExitCodeFromExitCodeGeneratorException(exception);
+ 	}
+ 	return exitCode;
+ }
 
 	private int getExitCodeFromMappedException(@Nullable ConfigurableApplicationContext context, Throwable exception) {
 		if (context == null || !context.isActive()) {
