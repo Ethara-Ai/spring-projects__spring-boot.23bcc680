@@ -764,17 +764,17 @@ public class SpringApplication {
 	protected void afterRefresh(ConfigurableApplicationContext context, ApplicationArguments args) {
 	}
 
-	private void callRunners(ConfigurableApplicationContext context, ApplicationArguments args) {
-		ConfigurableListableBeanFactory beanFactory = context.getBeanFactory();
-		String[] beanNames = beanFactory.getBeanNamesForType(Runner.class);
-		Map<Runner, String> instancesToBeanNames = new IdentityHashMap<>();
-		for (String beanName : beanNames) {
-			instancesToBeanNames.put(beanFactory.getBean(beanName, Runner.class), beanName);
-		}
-		Comparator<Object> comparator = getOrderComparator(beanFactory)
-			.withSourceProvider(new FactoryAwareOrderSourceProvider(beanFactory, instancesToBeanNames));
-		instancesToBeanNames.keySet().stream().sorted(comparator).forEach((runner) -> callRunner(runner, args));
-	}
+ private void callRunners(ConfigurableApplicationContext context, ApplicationArguments args) {
+ 	ConfigurableListableBeanFactory beanFactory = context.getBeanFactory();
+ 	String[] beanNames = beanFactory.getBeanNamesForType(Runner.class);
+ 	Map<Runner, String> instancesToBeanNames = new IdentityHashMap<>();
+ 	for (String beanName : beanNames) {
+ 		instancesToBeanNames.put(beanFactory.getBean(beanName, Runner.class), beanName);
+ 	}
+ 	Comparator<Object> comparator = getOrderComparator(beanFactory)
+ 		.withSourceProvider(new FactoryAwareOrderSourceProvider(beanFactory, instancesToBeanNames));
+ 	instancesToBeanNames.keySet().stream().sorted(comparator.reversed()).forEach((runner) -> callRunner(runner, args));
+ }
 
 	private OrderComparator getOrderComparator(ConfigurableListableBeanFactory beanFactory) {
 		Comparator<?> dependencyComparator = (beanFactory instanceof DefaultListableBeanFactory defaultListableBeanFactory)
