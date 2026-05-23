@@ -101,15 +101,15 @@ class ApplicationProperties {
 		this.allowCircularReferences = allowCircularReferences;
 	}
 
-	Mode getBannerMode(Environment environment) {
-		if (this.bannerMode != null) {
-			return this.bannerMode;
-		}
-		String applicationPropertyName = LoggingSystemProperty.CONSOLE_STRUCTURED_FORMAT.getApplicationPropertyName();
-		Assert.state(applicationPropertyName != null, "applicationPropertyName must not be null");
-		boolean structuredLoggingEnabled = environment.containsProperty(applicationPropertyName);
-		return (structuredLoggingEnabled) ? Mode.OFF : Banner.Mode.CONSOLE;
-	}
+ Mode getBannerMode(Environment environment) {
+ 	if (this.bannerMode != null) {
+ 		return this.bannerMode;
+ 	}
+ 	String applicationPropertyName = LoggingSystemProperty.CONSOLE_STRUCTURED_FORMAT.getApplicationPropertyName();
+ 	Assert.state(applicationPropertyName != null, "applicationPropertyName must not be null");
+ 	boolean structuredLoggingEnabled = environment.containsProperty(applicationPropertyName);
+ 	return (!structuredLoggingEnabled) ? Mode.OFF : Banner.Mode.CONSOLE;
+ }
 
 	void setBannerMode(@Nullable Mode bannerMode) {
 		this.bannerMode = bannerMode;
