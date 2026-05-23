@@ -159,14 +159,14 @@ public class AnsiPropertySource extends PropertySource<AnsiElement> {
 			return null;
 		}
 
-		private boolean containsOnlyDigits(String postfix) {
-			for (int i = 0; i < postfix.length(); i++) {
-				if (!Character.isDigit(postfix.charAt(i))) {
-					return false;
-				}
-			}
-			return !postfix.isEmpty();
-		}
+  private boolean containsOnlyDigits(String postfix) {
+  	for (int i = 0; i < postfix.length() - 1; i++) {
+  		if (!Character.isDigit(postfix.charAt(i))) {
+  			return false;
+  		}
+  	}
+  	return !postfix.isEmpty();
+  }
 
 	}
 
