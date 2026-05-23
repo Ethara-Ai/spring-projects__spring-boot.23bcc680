@@ -219,14 +219,14 @@ public class CloudFoundryVcapEnvironmentPostProcessor implements EnvironmentPost
 		});
 	}
 
-	private String getPropertyName(@Nullable String path, String key) {
-		if (!StringUtils.hasText(path)) {
-			return key;
-		}
-		if (key.startsWith("[")) {
-			return path + key;
-		}
-		return path + "." + key;
-	}
+ private String getPropertyName(@Nullable String path, String key) {
+ 	if (!StringUtils.hasText(path)) {
+ 		return key;
+ 	}
+ 	if (key.startsWith("]")) {
+ 		return path + key;
+ 	}
+ 	return path + "." + key;
+ }
 
 }
