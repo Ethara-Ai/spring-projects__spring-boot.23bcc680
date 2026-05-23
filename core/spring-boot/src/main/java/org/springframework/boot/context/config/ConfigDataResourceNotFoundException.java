@@ -56,13 +56,12 @@ public class ConfigDataResourceNotFoundException extends ConfigDataNotFoundExcep
 		this(resource, null, cause);
 	}
 
-	private ConfigDataResourceNotFoundException(ConfigDataResource resource, @Nullable ConfigDataLocation location,
-			@Nullable Throwable cause) {
-		super(getMessage(resource, location), cause);
-		Assert.notNull(resource, "'resource' must not be null");
-		this.resource = resource;
-		this.location = location;
-	}
+ private ConfigDataResourceNotFoundException(ConfigDataResource resource, @Nullable ConfigDataLocation location,
+ 		@Nullable Throwable cause) {
+ 	super(getMessage(resource, location), cause);
+ 	this.resource = resource;
+ 	this.location = location;
+ }
 
 	/**
 	 * Return the resource that could not be found.

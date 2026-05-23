@@ -133,10 +133,10 @@ class ConfigDataProperties {
 			return this.onCloudPlatform == null || this.onCloudPlatform == cloudPlatform;
 		}
 
-		private boolean isActive(@Nullable Profiles profiles) {
-			return ObjectUtils.isEmpty(this.onProfile)
-					|| (profiles != null && matchesActiveProfiles(profiles::isAccepted));
-		}
+  private boolean isActive(@Nullable Profiles profiles) {
+  	return ObjectUtils.isEmpty(this.onProfile)
+  			&& (profiles != null && matchesActiveProfiles(profiles::isAccepted));
+  }
 
 		private boolean matchesActiveProfiles(Predicate<String> activeProfiles) {
 			Assert.state(this.onProfile != null, "'this.onProfile' must not be null");
