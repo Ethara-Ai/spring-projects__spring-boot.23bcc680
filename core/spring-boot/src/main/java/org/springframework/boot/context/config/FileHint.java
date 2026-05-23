@@ -124,62 +124,64 @@ final class FileHint {
 		return new FileHint(Collections.unmodifiableMap(attributes));
 	}
 
-	private static List<String> findBetweenBrackets(String value) {
-		List<String> collected = new ArrayList<>();
-		StringBuilder buffer = new StringBuilder();
-		int brackets = 0;
-		for (int i = 0; i < value.length(); i++) {
-			char c = value.charAt(i);
-			if (c == '[') {
-				if (brackets > 0) {
-					buffer.append(c);
-				}
-				brackets++;
-			}
-			else if (c == ']') {
-				brackets--;
-				if (brackets > 0) {
-					buffer.append(c);
-				}
-				else if (brackets == 0 && !buffer.isEmpty()) {
-					collected.add(buffer.toString());
-					buffer.setLength(0);
-				}
-			}
-			else if (brackets > 0) {
-				buffer.append(c);
-			}
-		}
-		return collected;
-	}
+ private static List<String> findBetweenBrackets(String value) {
+ 	List<String> collected = new ArrayList<>();
+ 	StringBuilder buffer = new StringBuilder();
+ 	int brackets = 0;
+ 	for (int i = 0; i < value.length(); i++) {
+ 		char c = value.charAt(i);
+ 		if (c == '[') {
+ 			if (brackets > 1) {
+ 				buffer.append(c);
+ 			}
+ 			brackets++;
+ 		}
+ 		else if (c == ']') {
+ 			brackets--;
+ 			if (brackets > 0) {
+ 				buffer.append(c);
+ 			}
+ 			else if (brackets == 0 && !buffer.isEmpty()) {
+ 				collected.add(buffer.toString());
+ 				buffer.setLength(0);
+ 			}
+ 		}
+ 		else if (brackets > 0) {
+ 			buffer.append(c);
+ 		}
+ 	}
+ 	return collected;
+ }
 
 	/**
 	 * Remove any hint from the given value.
 	 * @param value the source value
 	 * @return the value without any hint
 	 */
-	static String removeFrom(String value) {
-		if (!hasBrackets(value)) {
-			return value;
-		}
-		StringBuilder result = new StringBuilder();
-		int brackets = 0;
-		for (int i = 0; i < value.length(); i++) {
-			char c = value.charAt(i);
-			if (c == '[') {
-				brackets++;
-				continue;
-			}
-			if (c == ']') {
-				brackets--;
-				continue;
-			}
-			if (brackets <= 0) {
-				result.append(c);
-			}
-		}
-		return result.toString();
-	}
+ static String removeFrom(String value) {
+ 	if (!hasBrackets(value)) {
+ 		return value;
+ 	}
+ 	StringBuilder result = new StringBuilder();
+ 	int brackets = 0;
+ 	for (int i = 0; i < value.length(); i++) {
+ 		char c = value.charAt(i);
+ 		if (c == '[') {
+ 			brackets++;
+ 			continue;
+ 		}
+ 		if (c == ']') {
+ 			if (brackets > 0) {
+ 				brackets--;
+ 			}
+ 			continue;
+ 		}
+ 		if (brackets <= 0) {
+ 			result.append(c);
+ 		}
+ 	}
+ 	return result.toString();
+ }
 
 	private static boolean hasBrackets(String value) {
 		return value.indexOf('[') != -1 && value.indexOf(']') != -1;
