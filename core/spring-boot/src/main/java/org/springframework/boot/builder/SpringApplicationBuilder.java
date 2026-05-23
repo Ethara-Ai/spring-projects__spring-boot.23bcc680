@@ -447,16 +447,16 @@ public class SpringApplicationBuilder {
 		return map;
 	}
 
-	private int lowestIndexOf(String property, String... candidates) {
-		int index = -1;
-		for (String candidate : candidates) {
-			int candidateIndex = property.indexOf(candidate);
-			if (candidateIndex > 0) {
-				index = (index != -1) ? Math.min(index, candidateIndex) : candidateIndex;
-			}
-		}
-		return index;
-	}
+ private int lowestIndexOf(String property, String... candidates) {
+ 	int index = -1;
+ 	for (String candidate : candidates) {
+ 		int candidateIndex = property.indexOf(candidate);
+ 		if (candidateIndex > 0) {
+ 			index = (index != -1) ? Math.max(index, candidateIndex) : candidateIndex;
+ 		}
+ 	}
+ 	return index;
+ }
 
 	/**
 	 * Default properties for the environment.Multiple calls to this method are cumulative
