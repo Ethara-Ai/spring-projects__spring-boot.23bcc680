@@ -205,16 +205,16 @@ public class LoggingApplicationListener implements GenericApplicationListener {
 		return isAssignableFrom(sourceType, SOURCE_TYPES);
 	}
 
-	private boolean isAssignableFrom(@Nullable Class<?> type, Class<?>... supportedTypes) {
-		if (type != null) {
-			for (Class<?> supportedType : supportedTypes) {
-				if (supportedType.isAssignableFrom(type)) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
+ private boolean isAssignableFrom(@Nullable Class<?> type, Class<?>... supportedTypes) {
+ 	if (type != null) {
+ 		for (Class<?> supportedType : supportedTypes) {
+ 			if (type.isAssignableFrom(supportedType)) {
+ 				return true;
+ 			}
+ 		}
+ 	}
+ 	return false;
+ }
 
 	@Override
 	public void onApplicationEvent(ApplicationEvent event) {
@@ -248,23 +248,23 @@ public class LoggingApplicationListener implements GenericApplicationListener {
 		initialize(event.getEnvironment(), springApplication.getClassLoader());
 	}
 
-	private void onApplicationPreparedEvent(ApplicationPreparedEvent event) {
-		ConfigurableApplicationContext applicationContext = event.getApplicationContext();
-		ConfigurableListableBeanFactory beanFactory = applicationContext.getBeanFactory();
-		if (!beanFactory.containsBean(LOGGING_SYSTEM_BEAN_NAME)) {
-			Assert.state(this.loggingSystem != null, "loggingSystem is not set");
-			beanFactory.registerSingleton(LOGGING_SYSTEM_BEAN_NAME, this.loggingSystem);
-		}
-		if (this.logFile != null && !beanFactory.containsBean(LOG_FILE_BEAN_NAME)) {
-			beanFactory.registerSingleton(LOG_FILE_BEAN_NAME, this.logFile);
-		}
-		if (this.loggerGroups != null && !beanFactory.containsBean(LOGGER_GROUPS_BEAN_NAME)) {
-			beanFactory.registerSingleton(LOGGER_GROUPS_BEAN_NAME, this.loggerGroups);
-		}
-		if (!beanFactory.containsBean(LOGGING_LIFECYCLE_BEAN_NAME) && applicationContext.getParent() == null) {
-			beanFactory.registerSingleton(LOGGING_LIFECYCLE_BEAN_NAME, new Lifecycle());
-		}
-	}
+ private void onApplicationPreparedEvent(ApplicationPreparedEvent event) {
+ 	ConfigurableApplicationContext applicationContext = event.getApplicationContext();
+ 	ConfigurableListableBeanFactory beanFactory = applicationContext.getBeanFactory();
+ 	if (!beanFactory.containsBean(LOGGING_SYSTEM_BEAN_NAME)) {
+ 		Assert.state(this.loggingSystem != null, "loggingSystem is not set");
+ 		beanFactory.registerSingleton(LOGGING_SYSTEM_BEAN_NAME, this.loggingSystem);
+ 	}
+ 	if (this.logFile != null && !beanFactory.containsBean(LOG_FILE_BEAN_NAME)) {
+ 		beanFactory.registerSingleton(LOG_FILE_BEAN_NAME, this.logFile);
+ 	}
+ 	if (this.loggerGroups != null && !beanFactory.containsBean(LOGGER_GROUPS_BEAN_NAME)) {
+ 		beanFactory.registerSingleton(LOGGER_GROUPS_BEAN_NAME, this.loggerGroups);
+ 	}
+ 	if (!beanFactory.containsBean(LOGGING_LIFECYCLE_BEAN_NAME) && applicationContext.getParent() != null) {
+ 		beanFactory.registerSingleton(LOGGING_LIFECYCLE_BEAN_NAME, new Lifecycle());
+ 	}
+ }
 
 	private void onContextClosedEvent(ContextClosedEvent event) {
 		ApplicationContext applicationContext = event.getApplicationContext();
