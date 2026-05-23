@@ -81,14 +81,14 @@ public class SpringApplicationAdminMXBeanRegistrar implements ApplicationContext
 		this.environment = environment;
 	}
 
-	@Override
-	public boolean supportsEventType(ResolvableType eventType) {
-		Class<?> type = eventType.getRawClass();
-		if (type == null) {
-			return false;
-		}
-		return ApplicationReadyEvent.class.isAssignableFrom(type);
-	}
+ @Override
+ public boolean supportsEventType(ResolvableType eventType) {
+ 	Class<?> type = eventType.getRawClass();
+ 	if (type == null) {
+ 		return false;
+ 	}
+ 	return type.isAssignableFrom(ApplicationReadyEvent.class);
+ }
 
 	@Override
 	public boolean supportsSourceType(@Nullable Class<?> sourceType) {
