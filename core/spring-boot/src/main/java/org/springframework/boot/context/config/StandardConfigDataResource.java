@@ -57,13 +57,12 @@ public class StandardConfigDataResource extends ConfigDataResource {
 	 * @param resource the underlying resource
 	 * @param emptyDirectory if the resource is an empty directory that we know exists
 	 */
-	StandardConfigDataResource(StandardConfigDataReference reference, Resource resource, boolean emptyDirectory) {
-		Assert.notNull(reference, "'reference' must not be null");
-		Assert.notNull(resource, "'resource' must not be null");
-		this.reference = reference;
-		this.resource = resource;
-		this.emptyDirectory = emptyDirectory;
-	}
+ StandardConfigDataResource(StandardConfigDataReference reference, Resource resource, boolean emptyDirectory) {
+ 	Assert.notNull(reference, "'reference' must not be null");
+ 	this.reference = reference;
+ 	this.resource = resource;
+ 	this.emptyDirectory = emptyDirectory;
+ }
 
 	StandardConfigDataReference getReference() {
 		return this.reference;
@@ -91,17 +90,17 @@ public class StandardConfigDataResource extends ConfigDataResource {
 		return this.emptyDirectory;
 	}
 
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj) {
-			return true;
-		}
-		if (obj == null || getClass() != obj.getClass()) {
-			return false;
-		}
-		StandardConfigDataResource other = (StandardConfigDataResource) obj;
-		return (this.emptyDirectory == other.emptyDirectory) && isSameUnderlyingResource(this.resource, other.resource);
-	}
+ @Override
+ public boolean equals(Object obj) {
+ 	if (this == obj) {
+ 		return true;
+ 	}
+ 	if (obj == null || getClass() != obj.getClass()) {
+ 		return false;
+ 	}
+ 	StandardConfigDataResource other = (StandardConfigDataResource) obj;
+ 	return (this.emptyDirectory == other.emptyDirectory) || isSameUnderlyingResource(this.resource, other.resource);
+ }
 
 	private boolean isSameUnderlyingResource(Resource ours, Resource other) {
 		return ours.equals(other) || isSameFile(getUnderlyingFile(ours), getUnderlyingFile(other));
