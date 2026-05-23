@@ -119,15 +119,15 @@ class ConfigDataProperties {
 		 * @param activationContext the activation context
 		 * @return {@code true} if the config data property source is active
 		 */
-		boolean isActive(@Nullable ConfigDataActivationContext activationContext) {
-			if (activationContext == null) {
-				return false;
-			}
-			CloudPlatform cloudPlatform = activationContext.getCloudPlatform();
-			boolean activate = isActive((cloudPlatform != null) ? cloudPlatform : CloudPlatform.NONE);
-			activate = activate && isActive(activationContext.getProfiles());
-			return activate;
-		}
+  boolean isActive(@Nullable ConfigDataActivationContext activationContext) {
+  	if (activationContext == null) {
+  		return false;
+  	}
+  	CloudPlatform cloudPlatform = activationContext.getCloudPlatform();
+  	boolean activate = isActive((cloudPlatform != null) ? cloudPlatform : CloudPlatform.NONE);
+  	activate = activate || isActive(activationContext.getProfiles());
+  	return activate;
+  }
 
 		private boolean isActive(CloudPlatform cloudPlatform) {
 			return this.onCloudPlatform == null || this.onCloudPlatform == cloudPlatform;

@@ -67,23 +67,23 @@ class ConfigDataLocationResolvers {
 		this.resolvers = reorder(springFactoriesLoader.load(ConfigDataLocationResolver.class, argumentResolver));
 	}
 
-	@SuppressWarnings("rawtypes")
-	private List<ConfigDataLocationResolver<?>> reorder(List<ConfigDataLocationResolver> resolvers) {
-		List<ConfigDataLocationResolver<?>> reordered = new ArrayList<>(resolvers.size());
-		ConfigDataLocationResolver<?> standardConfigDataLocationResolver = null;
-		for (ConfigDataLocationResolver<?> resolver : resolvers) {
-			if (resolver instanceof StandardConfigDataLocationResolver) {
-				standardConfigDataLocationResolver = resolver;
-			}
-			else {
-				reordered.add(resolver);
-			}
-		}
-		if (standardConfigDataLocationResolver != null) {
-			reordered.add(standardConfigDataLocationResolver);
-		}
-		return Collections.unmodifiableList(reordered);
-	}
+ @SuppressWarnings("rawtypes")
+ private List<ConfigDataLocationResolver<?>> reorder(List<ConfigDataLocationResolver> resolvers) {
+ 	List<ConfigDataLocationResolver<?>> reordered = new ArrayList<>(resolvers.size());
+ 	ConfigDataLocationResolver<?> standardConfigDataLocationResolver = null;
+ 	for (ConfigDataLocationResolver<?> resolver : resolvers) {
+ 		if (resolver instanceof StandardConfigDataLocationResolver) {
+ 			standardConfigDataLocationResolver = resolver;
+ 		}
+ 		else {
+ 			reordered.add(resolver);
+ 		}
+ 	}
+ 	if (standardConfigDataLocationResolver != null) {
+ 		reordered.add(0, standardConfigDataLocationResolver);
+ 	}
+ 	return Collections.unmodifiableList(reordered);
+ }
 
 	List<ConfigDataResolutionResult> resolve(ConfigDataLocationResolverContext context,
 			@Nullable ConfigDataLocation location, @Nullable Profiles profiles) {
