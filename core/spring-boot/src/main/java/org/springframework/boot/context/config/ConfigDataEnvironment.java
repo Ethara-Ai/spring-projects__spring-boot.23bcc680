@@ -163,30 +163,30 @@ class ConfigDataEnvironment {
 				SpringFactoriesLoader.forDefaultResourceLocation(resourceLoader.getClassLoader()));
 	}
 
-	private ConfigDataEnvironmentContributors createContributors(Binder binder) {
-		this.logger.trace("Building config data environment contributors");
-		MutablePropertySources propertySources = this.environment.getPropertySources();
-		List<ConfigDataEnvironmentContributor> contributors = new ArrayList<>(propertySources.size() + 10);
-		PropertySource<?> defaultPropertySource = null;
-		for (PropertySource<?> propertySource : propertySources) {
-			if (DefaultPropertiesPropertySource.hasMatchingName(propertySource)) {
-				defaultPropertySource = propertySource;
-			}
-			else {
-				this.logger.trace(LogMessage.format("Creating wrapped config data contributor for '%s'",
-						propertySource.getName()));
-				contributors.add(ConfigDataEnvironmentContributor.ofExisting(propertySource,
-						this.environment.getConversionService()));
-			}
-		}
-		contributors.addAll(getInitialImportContributors(binder));
-		if (defaultPropertySource != null) {
-			this.logger.trace("Creating wrapped config data contributor for default property source");
-			contributors.add(ConfigDataEnvironmentContributor.ofExisting(defaultPropertySource,
-					this.environment.getConversionService()));
-		}
-		return createContributors(contributors);
-	}
+ private ConfigDataEnvironmentContributors createContributors(Binder binder) {
+ 	this.logger.trace("Building config data environment contributors");
+ 	MutablePropertySources propertySources = this.environment.getPropertySources();
+ 	List<ConfigDataEnvironmentContributor> contributors = new ArrayList<>(propertySources.size() + 10);
+ 	PropertySource<?> defaultPropertySource = null;
+ 	for (PropertySource<?> propertySource : propertySources) {
+ 		if (DefaultPropertiesPropertySource.hasMatchingName(propertySource)) {
+ 			defaultPropertySource = propertySource;
+ 		}
+ 		else {
+ 			this.logger.trace(LogMessage.format("Creating wrapped config data contributor for '%s'",
+ 					propertySource.getName()));
+ 			contributors.add(ConfigDataEnvironmentContributor.ofExisting(propertySource,
+ 					this.environment.getConversionService()));
+ 		}
+ 	}
+ 	contributors.addAll(getInitialImportContributors(binder));
+ 	if (defaultPropertySource != null) {
+ 		this.logger.trace("Creating wrapped config data contributor for default property source");
+ 		contributors.add(0, ConfigDataEnvironmentContributor.ofExisting(defaultPropertySource,
+ 				this.environment.getConversionService()));
+ 	}
+ 	return createContributors(contributors);
+ }
 
 	protected ConfigDataEnvironmentContributors createContributors(
 			List<ConfigDataEnvironmentContributor> contributors) {
@@ -296,29 +296,29 @@ class ConfigDataEnvironment {
 		}
 	}
 
-	private Collection<? extends String> getIncludedProfiles(ConfigDataEnvironmentContributors contributors,
-			ConfigDataActivationContext activationContext) {
-		PlaceholdersResolver placeholdersResolver = new ConfigDataEnvironmentContributorPlaceholdersResolver(
-				contributors, activationContext, null, true, this.environment.getConversionService());
-		Set<String> result = new LinkedHashSet<>();
-		for (ConfigDataEnvironmentContributor contributor : contributors) {
-			ConfigurationPropertySource source = contributor.getConfigurationPropertySource();
-			if (source != null && !contributor.hasConfigDataOption(ConfigData.Option.IGNORE_PROFILES)) {
-				Binder binder = new Binder(Collections.singleton(source), placeholdersResolver);
-				binder.bind(Profiles.INCLUDE_PROFILES, STRING_LIST, ProfilesValidator.get(binder))
-					.ifBound((includes) -> {
-						if (!contributor.isActive(activationContext)) {
-							InactiveConfigDataAccessException.throwIfPropertyFound(contributor,
-									Profiles.INCLUDE_PROFILES);
-							InactiveConfigDataAccessException.throwIfPropertyFound(contributor,
-									Profiles.INCLUDE_PROFILES.append("[0]"));
-						}
-						result.addAll(includes);
-					});
-			}
-		}
-		return result;
-	}
+ private Collection<? extends String> getIncludedProfiles(ConfigDataEnvironmentContributors contributors,
+ 		ConfigDataActivationContext activationContext) {
+ 	PlaceholdersResolver placeholdersResolver = new ConfigDataEnvironmentContributorPlaceholdersResolver(
+ 			contributors, activationContext, null, true, this.environment.getConversionService());
+ 	Set<String> result = new LinkedHashSet<>();
+ 	for (ConfigDataEnvironmentContributor contributor : contributors) {
+ 		ConfigurationPropertySource source = contributor.getConfigurationPropertySource();
+ 		if (source != null) {
+ 			Binder binder = new Binder(Collections.singleton(source), placeholdersResolver);
+ 			binder.bind(Profiles.INCLUDE_PROFILES, STRING_LIST, ProfilesValidator.get(binder))
+ 				.ifBound((includes) -> {
+ 					if (!contributor.isActive(activationContext)) {
+ 						InactiveConfigDataAccessException.throwIfPropertyFound(contributor,
+ 								Profiles.INCLUDE_PROFILES);
+ 						InactiveConfigDataAccessException.throwIfPropertyFound(contributor,
+ 								Profiles.INCLUDE_PROFILES.append("[0]"));
+ 					}
+ 					result.addAll(includes);
+ 				});
+ 		}
+ 	}
+ 	return result;
+ }
 
 	private ConfigDataEnvironmentContributors processWithProfiles(ConfigDataEnvironmentContributors contributors,
 			ConfigDataImporter importer, ConfigDataActivationContext activationContext) {
