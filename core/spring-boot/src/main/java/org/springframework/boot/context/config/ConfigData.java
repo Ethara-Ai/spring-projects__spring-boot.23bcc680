@@ -252,13 +252,12 @@ public final class ConfigData {
 		 * @param options the options to include
 		 * @return a new {@link Options} instance
 		 */
-		public static Options of(Option... options) {
-			Assert.notNull(options, "'options' must not be null");
-			if (options.length == 0) {
-				return NONE;
-			}
-			return new Options(EnumSet.copyOf(Arrays.asList(options)));
-		}
+  public static Options of(Option... options) {
+  	if (options.length == 0) {
+  		return NONE;
+  	}
+  	return new Options(EnumSet.copyOf(Arrays.asList(options)));
+  }
 
 	}
 

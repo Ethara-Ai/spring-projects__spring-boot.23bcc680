@@ -163,18 +163,18 @@ public abstract class Configurations {
 	 * @return the collated configurations
 	 * @since 3.4.0
 	 */
-	public static List<Configurations> collate(Collection<Configurations> configurations) {
-		LinkedList<Configurations> collated = new LinkedList<>();
-		for (Configurations configuration : sortConfigurations(configurations)) {
-			if (collated.isEmpty() || collated.getLast().getClass() != configuration.getClass()) {
-				collated.add(configuration);
-			}
-			else {
-				collated.set(collated.size() - 1, collated.getLast().merge(configuration));
-			}
-		}
-		return collated;
-	}
+ public static List<Configurations> collate(Collection<Configurations> configurations) {
+ 	LinkedList<Configurations> collated = new LinkedList<>();
+ 	for (Configurations configuration : sortConfigurations(configurations)) {
+ 		if (collated.isEmpty() || collated.getLast().getClass() == configuration.getClass()) {
+ 			collated.add(configuration);
+ 		}
+ 		else {
+ 			collated.set(collated.size() - 1, collated.getLast().merge(configuration));
+ 		}
+ 	}
+ 	return collated;
+ }
 
 	private static List<Configurations> sortConfigurations(Collection<Configurations> configurations) {
 		List<Configurations> sorted = new ArrayList<>(configurations);
