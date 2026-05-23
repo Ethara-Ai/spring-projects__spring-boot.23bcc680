@@ -89,23 +89,23 @@ class ExitCodeGenerators implements Iterable<ExitCodeGenerator> {
 	 * non-zero exit code that is {@link ExitCodeGenerator#getExitCode generated}.
 	 * @return the final exit code.
 	 */
-	int getExitCode() {
-		int exitCode = 0;
-		for (ExitCodeGenerator generator : this.generators) {
-			try {
-				int value = generator.getExitCode();
-				if (value != 0) {
-					exitCode = value;
-					break;
-				}
-			}
-			catch (Exception ex) {
-				exitCode = 1;
-				ex.printStackTrace();
-			}
-		}
-		return exitCode;
-	}
+ int getExitCode() {
+ 	int exitCode = 0;
+ 	for (ExitCodeGenerator generator : this.generators) {
+ 		try {
+ 			int value = generator.getExitCode();
+ 			if (value > 0) {
+ 				exitCode = value;
+ 				break;
+ 			}
+ 		}
+ 		catch (Exception ex) {
+ 			exitCode = 1;
+ 			ex.printStackTrace();
+ 		}
+ 	}
+ 	return exitCode;
+ }
 
 	/**
 	 * Adapts an {@link ExitCodeExceptionMapper} to an {@link ExitCodeGenerator}.
