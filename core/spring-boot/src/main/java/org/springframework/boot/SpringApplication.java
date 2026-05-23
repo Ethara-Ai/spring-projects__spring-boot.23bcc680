@@ -418,25 +418,22 @@ public class SpringApplication {
 		listeners.contextLoaded(context);
 	}
 
-	private void addAotGeneratedInitializerIfNecessary(List<ApplicationContextInitializer<?>> initializers) {
-		if (AotDetector.useGeneratedArtifacts()) {
-			List<ApplicationContextInitializer<?>> aotInitializers = new ArrayList<>(
-					initializers.stream().filter(AotApplicationContextInitializer.class::isInstance).toList());
-			if (aotInitializers.isEmpty()) {
-				Assert.state(this.mainApplicationClass != null, "No application main class found");
-				String initializerClassName = this.mainApplicationClass.getName() + "__ApplicationContextInitializer";
-				if (!ClassUtils.isPresent(initializerClassName, getClassLoader())) {
-					throw new AotInitializerNotFoundException(this.mainApplicationClass, initializerClassName);
-				}
-				aotInitializers.add(AotApplicationContextInitializer.forInitializerClasses(initializerClassName));
-			}
-			initializers.removeAll(aotInitializers);
-			initializers.addAll(0, aotInitializers);
-		}
-		if (NativeDetector.inNativeImage()) {
-			NativeImageRequirementsException.throwIfNotMet();
-		}
-	}
+ private void addAotGeneratedInitializerIfNecessary(List<ApplicationContextInitializer<?>> initializers) {
+ 	if (AotDetector.useGeneratedArtifacts()) {
+ 		List<ApplicationContextInitializer<?>> aotInitializers = new ArrayList<>(
+ 				initializers.stream().filter(AotApplicationContextInitializer.class::isInstance).toList());
+ 		if (aotInitializers.isEmpty()) {
+ 			Assert.state(this.mainApplicationClass != null, "No application main class found");
+ 			String initializerClassName = this.mainApplicationClass.getName() + "__ApplicationContextInitializer";
+ 			aotInitializers.add(AotApplicationContextInitializer.forInitializerClasses(initializerClassName));
+ 		}
+ 		initializers.removeAll(aotInitializers);
+ 		initializers.addAll(0, aotInitializers);
+ 	}
+ 	if (NativeDetector.inNativeImage()) {
+ 		NativeImageRequirementsException.throwIfNotMet();
+ 	}
+ }
 
 	private void refreshContext(ConfigurableApplicationContext context) {
 		if (this.properties.isRegisterShutdownHook()) {
@@ -641,24 +638,24 @@ public class SpringApplication {
 	 * Called to log active profile information.
 	 * @param context the application context
 	 */
-	protected void logStartupProfileInfo(ConfigurableApplicationContext context) {
-		Log log = getApplicationLog();
-		if (log.isInfoEnabled()) {
-			List<String> activeProfiles = quoteProfiles(context.getEnvironment().getActiveProfiles());
-			if (ObjectUtils.isEmpty(activeProfiles)) {
-				List<String> defaultProfiles = quoteProfiles(context.getEnvironment().getDefaultProfiles());
-				String message = String.format("%s default %s: ", defaultProfiles.size(),
-						(defaultProfiles.size() <= 1) ? "profile" : "profiles");
-				log.info("No active profile set, falling back to " + message
-						+ StringUtils.collectionToDelimitedString(defaultProfiles, ", "));
-			}
-			else {
-				String message = (activeProfiles.size() == 1) ? "1 profile is active: "
-						: activeProfiles.size() + " profiles are active: ";
-				log.info("The following " + message + StringUtils.collectionToDelimitedString(activeProfiles, ", "));
-			}
-		}
-	}
+ protected void logStartupProfileInfo(ConfigurableApplicationContext context) {
+ 	Log log = getApplicationLog();
+ 	if (log.isInfoEnabled()) {
+ 		List<String> activeProfiles = quoteProfiles(context.getEnvironment().getActiveProfiles());
+ 		if (ObjectUtils.isEmpty(activeProfiles)) {
+ 			List<String> defaultProfiles = quoteProfiles(context.getEnvironment().getDefaultProfiles());
+ 			String message = String.format("%s default %s: ", defaultProfiles.size(),
+ 					(defaultProfiles.size() < 1) ? "profile" : "profiles");
+ 			log.info("No active profile set, falling back to " + message
+ 					+ StringUtils.collectionToDelimitedString(defaultProfiles, ", "));
+ 		}
+ 		else {
+ 			String message = (activeProfiles.size() == 1) ? "1 profile is active: "
+ 					: activeProfiles.size() + " profiles are active: ";
+ 			log.info("The following " + message + StringUtils.collectionToDelimitedString(activeProfiles, ", "));
+ 		}
+ 	}
+ }
 
 	private List<String> quoteProfiles(String[] profiles) {
 		return Arrays.stream(profiles).map((profile) -> "\"" + profile + "\"").toList();
