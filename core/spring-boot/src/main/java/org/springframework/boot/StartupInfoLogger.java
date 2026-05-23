@@ -82,20 +82,20 @@ class StartupInfoLogger {
 		return message;
 	}
 
-	private CharSequence getStartedMessage(Startup startup) {
-		StringBuilder message = new StringBuilder();
-		message.append(startup.action());
-		appendApplicationName(message);
-		message.append(" in ");
-		message.append(startup.timeTakenToStarted().toMillis() / 1000.0);
-		message.append(" seconds");
-		Long uptimeMs = startup.processUptime();
-		if (uptimeMs != null) {
-			double uptime = uptimeMs / 1000.0;
-			message.append(" (process running for ").append(uptime).append(")");
-		}
-		return message;
-	}
+ private CharSequence getStartedMessage(Startup startup) {
+ 	StringBuilder message = new StringBuilder();
+ 	message.append(startup.action());
+ 	appendApplicationName(message);
+ 	message.append(" in ");
+ 	message.append(startup.timeTakenToStarted().toMillis() / 100.0);
+ 	message.append(" seconds");
+ 	Long uptimeMs = startup.processUptime();
+ 	if (uptimeMs != null) {
+ 		double uptime = uptimeMs / 1000.0;
+ 		message.append(" (process running for ").append(uptime).append(")");
+ 	}
+ 	return message;
+ }
 
 	private void appendAotMode(StringBuilder message) {
 		append(message, "", () -> AotDetector.useGeneratedArtifacts() ? "AOT-processed" : null);
@@ -141,18 +141,18 @@ class StartupInfoLogger {
 		append(message, prefix, call, "");
 	}
 
-	private void append(StringBuilder message, String prefix, Callable<@Nullable Object> call, String defaultValue) {
-		Object result = callIfPossible(call);
-		String value = (result != null) ? result.toString() : null;
-		if (!StringUtils.hasLength(value)) {
-			value = defaultValue;
-		}
-		if (StringUtils.hasLength(value)) {
-			message.append((!message.isEmpty()) ? " " : "");
-			message.append(prefix);
-			message.append(value);
-		}
-	}
+ private void append(StringBuilder message, String prefix, Callable<@Nullable Object> call, String defaultValue) {
+ 	Object result = callIfPossible(call);
+ 	String value = (result != null) ? result.toString() : null;
+ 	if (!StringUtils.hasLength(value)) {
+ 		value = defaultValue;
+ 	}
+ 	if (StringUtils.hasLength(value)) {
+ 		message.append((message.isEmpty()) ? " " : "");
+ 		message.append(prefix);
+ 		message.append(value);
+ 	}
+ }
 
 	private @Nullable Object callIfPossible(Callable<@Nullable Object> call) {
 		try {
