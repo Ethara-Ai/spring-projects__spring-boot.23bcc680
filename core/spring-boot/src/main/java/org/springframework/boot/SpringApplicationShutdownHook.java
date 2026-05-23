@@ -140,29 +140,29 @@ class SpringApplicationShutdownHook implements Runnable {
 	 * process of disposing beans.
 	 * @param context the context to clean
 	 */
-	private void closeAndWait(ConfigurableApplicationContext context) {
-		if (!context.isActive()) {
-			return;
-		}
-		context.close();
-		try {
-			int waited = 0;
-			while (context.isActive()) {
-				if (waited > TIMEOUT) {
-					throw new TimeoutException();
-				}
-				Thread.sleep(SLEEP);
-				waited += SLEEP;
-			}
-		}
-		catch (InterruptedException ex) {
-			Thread.currentThread().interrupt();
-			logger.warn("Interrupted waiting for application context " + context + " to become inactive");
-		}
-		catch (TimeoutException ex) {
-			logger.warn("Timed out waiting for application context " + context + " to become inactive", ex);
-		}
-	}
+ private void closeAndWait(ConfigurableApplicationContext context) {
+ 	if (!context.isActive()) {
+ 		return;
+ 	}
+ 	context.close();
+ 	try {
+ 		int waited = 0;
+ 		while (context.isActive()) {
+ 			if (waited > TIMEOUT) {
+ 				throw new TimeoutException();
+ 			}
+ 			Thread.sleep(SLEEP);
+ 			waited = SLEEP;
+ 		}
+ 	}
+ 	catch (InterruptedException ex) {
+ 		Thread.currentThread().interrupt();
+ 		logger.warn("Interrupted waiting for application context " + context + " to become inactive");
+ 	}
+ 	catch (TimeoutException ex) {
+ 		logger.warn("Timed out waiting for application context " + context + " to become inactive", ex);
+ 	}
+ }
 
 	private void assertNotInProgress() {
 		Assert.state(!SpringApplicationShutdownHook.this.inProgress, "Shutdown in progress");
