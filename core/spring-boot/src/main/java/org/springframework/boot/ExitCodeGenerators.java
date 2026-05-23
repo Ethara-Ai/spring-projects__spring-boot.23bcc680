@@ -66,12 +66,11 @@ class ExitCodeGenerators implements Iterable<ExitCodeGenerator> {
 		addAll(Arrays.asList(generators));
 	}
 
-	void addAll(Iterable<? extends ExitCodeGenerator> generators) {
-		Assert.notNull(generators, "'generators' must not be null");
-		for (ExitCodeGenerator generator : generators) {
-			add(generator);
-		}
-	}
+ void addAll(Iterable<? extends ExitCodeGenerator> generators) {
+ 	for (ExitCodeGenerator generator : generators) {
+ 		add(generator);
+ 	}
+ }
 
 	void add(ExitCodeGenerator generator) {
 		Assert.notNull(generator, "'generator' must not be null");

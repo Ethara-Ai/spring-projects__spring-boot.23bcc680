@@ -107,15 +107,15 @@ final class EnvironmentConverter {
 		}
 	}
 
-	private boolean isServletEnvironment(Class<?> conversionType, ClassLoader classLoader) {
-		try {
-			Class<?> webEnvironmentClass = ClassUtils.forName(CONFIGURABLE_WEB_ENVIRONMENT_CLASS, classLoader);
-			return webEnvironmentClass.isAssignableFrom(conversionType);
-		}
-		catch (Throwable ex) {
-			return false;
-		}
-	}
+ private boolean isServletEnvironment(Class<?> conversionType, ClassLoader classLoader) {
+ 	try {
+ 		Class<?> webEnvironmentClass = ClassUtils.forName(CONFIGURABLE_WEB_ENVIRONMENT_CLASS, classLoader);
+ 		return conversionType.isAssignableFrom(webEnvironmentClass);
+ 	}
+ 	catch (Throwable ex) {
+ 		return false;
+ 	}
+ }
 
 	private void removePropertySources(MutablePropertySources propertySources, boolean isServletEnvironment) {
 		Set<String> names = new HashSet<>();
