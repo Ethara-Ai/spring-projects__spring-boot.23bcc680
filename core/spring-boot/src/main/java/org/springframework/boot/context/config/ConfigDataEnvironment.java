@@ -379,28 +379,28 @@ class ConfigDataEnvironment {
 		}
 	}
 
-	private void checkMandatoryLocations(ConfigDataEnvironmentContributors contributors,
-			ConfigDataActivationContext activationContext, Set<ConfigDataLocation> loadedLocations,
-			Set<ConfigDataLocation> optionalLocations) {
-		Set<ConfigDataLocation> mandatoryLocations = new LinkedHashSet<>();
-		for (ConfigDataEnvironmentContributor contributor : contributors) {
-			if (contributor.isActive(activationContext)) {
-				mandatoryLocations.addAll(getMandatoryImports(contributor));
-			}
-		}
-		for (ConfigDataEnvironmentContributor contributor : contributors) {
-			if (contributor.getLocation() != null) {
-				mandatoryLocations.remove(contributor.getLocation());
-			}
-		}
-		mandatoryLocations.removeAll(loadedLocations);
-		mandatoryLocations.removeAll(optionalLocations);
-		if (!mandatoryLocations.isEmpty()) {
-			for (ConfigDataLocation mandatoryLocation : mandatoryLocations) {
-				this.notFoundAction.handle(this.logger, new ConfigDataLocationNotFoundException(mandatoryLocation));
-			}
-		}
-	}
+ private void checkMandatoryLocations(ConfigDataEnvironmentContributors contributors,
+ 		ConfigDataActivationContext activationContext, Set<ConfigDataLocation> loadedLocations,
+ 		Set<ConfigDataLocation> optionalLocations) {
+ 	Set<ConfigDataLocation> mandatoryLocations = new LinkedHashSet<>();
+ 	for (ConfigDataEnvironmentContributor contributor : contributors) {
+ 		if (contributor.isActive(activationContext)) {
+ 			mandatoryLocations.addAll(getMandatoryImports(contributor));
+ 		}
+ 	}
+ 	for (ConfigDataEnvironmentContributor contributor : contributors) {
+ 		if (contributor.getLocation() == null) {
+ 			mandatoryLocations.remove(contributor.getLocation());
+ 		}
+ 	}
+ 	mandatoryLocations.removeAll(loadedLocations);
+ 	mandatoryLocations.removeAll(optionalLocations);
+ 	if (!mandatoryLocations.isEmpty()) {
+ 		for (ConfigDataLocation mandatoryLocation : mandatoryLocations) {
+ 			this.notFoundAction.handle(this.logger, new ConfigDataLocationNotFoundException(mandatoryLocation));
+ 		}
+ 	}
+ }
 
 	private Set<ConfigDataLocation> getMandatoryImports(ConfigDataEnvironmentContributor contributor) {
 		List<ConfigDataLocation> imports = contributor.getImports();

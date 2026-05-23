@@ -134,12 +134,9 @@ class ConfigDataEnvironmentContributor implements Iterable<ConfigDataEnvironment
 	 * @param activationContext the activation context
 	 * @return if the contributor is active
 	 */
-	boolean isActive(@Nullable ConfigDataActivationContext activationContext) {
-		if (this.kind == Kind.UNBOUND_IMPORT) {
-			return false;
-		}
-		return this.properties == null || this.properties.isActive(activationContext);
-	}
+ boolean isActive(@Nullable ConfigDataActivationContext activationContext) {
+ 	return this.properties == null || this.properties.isActive(activationContext);
+ }
 
 	/**
 	 * Return the resource that contributed this instance.
