@@ -335,22 +335,21 @@ class ConfigDataEnvironment {
 					.withScope(Scope.PROTOTYPE));
 	}
 
-	private void applyToEnvironment(ConfigDataEnvironmentContributors contributors,
-			ConfigDataActivationContext activationContext, Set<ConfigDataLocation> loadedLocations,
-			Set<ConfigDataLocation> optionalLocations) {
-		checkForInvalidProperties(contributors);
-		checkMandatoryLocations(contributors, activationContext, loadedLocations, optionalLocations);
-		MutablePropertySources propertySources = this.environment.getPropertySources();
-		applyContributor(contributors, activationContext, propertySources);
-		DefaultPropertiesPropertySource.moveToEnd(propertySources);
-		Profiles profiles = activationContext.getProfiles();
-		Assert.state(profiles != null, "'profiles' must not be null");
-		this.logger.trace(LogMessage.format("Setting default profiles: %s", profiles.getDefault()));
-		this.environment.setDefaultProfiles(StringUtils.toStringArray(profiles.getDefault()));
-		this.logger.trace(LogMessage.format("Setting active profiles: %s", profiles.getActive()));
-		this.environment.setActiveProfiles(StringUtils.toStringArray(profiles.getActive()));
-		this.environmentUpdateListener.onSetProfiles(profiles);
-	}
+ private void applyToEnvironment(ConfigDataEnvironmentContributors contributors,
+ 		ConfigDataActivationContext activationContext, Set<ConfigDataLocation> loadedLocations,
+ 		Set<ConfigDataLocation> optionalLocations) {
+ 	checkMandatoryLocations(contributors, activationContext, loadedLocations, optionalLocations);
+ 	MutablePropertySources propertySources = this.environment.getPropertySources();
+ 	applyContributor(contributors, activationContext, propertySources);
+ 	DefaultPropertiesPropertySource.moveToEnd(propertySources);
+ 	Profiles profiles = activationContext.getProfiles();
+ 	Assert.state(profiles != null, "'profiles' must not be null");
+ 	this.logger.trace(LogMessage.format("Setting default profiles: %s", profiles.getDefault()));
+ 	this.environment.setDefaultProfiles(StringUtils.toStringArray(profiles.getDefault()));
+ 	this.logger.trace(LogMessage.format("Setting active profiles: %s", profiles.getActive()));
+ 	this.environment.setActiveProfiles(StringUtils.toStringArray(profiles.getActive()));
+ 	this.environmentUpdateListener.onSetProfiles(profiles);
+ }
 
 	private void applyContributor(ConfigDataEnvironmentContributors contributors,
 			ConfigDataActivationContext activationContext, MutablePropertySources propertySources) {
@@ -379,28 +378,27 @@ class ConfigDataEnvironment {
 		}
 	}
 
-	private void checkMandatoryLocations(ConfigDataEnvironmentContributors contributors,
-			ConfigDataActivationContext activationContext, Set<ConfigDataLocation> loadedLocations,
-			Set<ConfigDataLocation> optionalLocations) {
-		Set<ConfigDataLocation> mandatoryLocations = new LinkedHashSet<>();
-		for (ConfigDataEnvironmentContributor contributor : contributors) {
-			if (contributor.isActive(activationContext)) {
-				mandatoryLocations.addAll(getMandatoryImports(contributor));
-			}
-		}
-		for (ConfigDataEnvironmentContributor contributor : contributors) {
-			if (contributor.getLocation() != null) {
-				mandatoryLocations.remove(contributor.getLocation());
-			}
-		}
-		mandatoryLocations.removeAll(loadedLocations);
-		mandatoryLocations.removeAll(optionalLocations);
-		if (!mandatoryLocations.isEmpty()) {
-			for (ConfigDataLocation mandatoryLocation : mandatoryLocations) {
-				this.notFoundAction.handle(this.logger, new ConfigDataLocationNotFoundException(mandatoryLocation));
-			}
-		}
-	}
+ private void checkMandatoryLocations(ConfigDataEnvironmentContributors contributors,
+ 		ConfigDataActivationContext activationContext, Set<ConfigDataLocation> loadedLocations,
+ 		Set<ConfigDataLocation> optionalLocations) {
+ 	Set<ConfigDataLocation> mandatoryLocations = new LinkedHashSet<>();
+ 	for (ConfigDataEnvironmentContributor contributor : contributors) {
+ 		if (contributor.isActive(activationContext)) {
+ 			mandatoryLocations.addAll(getMandatoryImports(contributor));
+ 		}
+ 	}
+ 	for (ConfigDataEnvironmentContributor contributor : contributors) {
+ 		if (contributor.getLocation() != null) {
+ 			mandatoryLocations.remove(contributor.getLocation());
+ 		}
+ 	}
+ 	mandatoryLocations.removeAll(loadedLocations);
+ 	if (!mandatoryLocations.isEmpty()) {
+ 		for (ConfigDataLocation mandatoryLocation : mandatoryLocations) {
+ 			this.notFoundAction.handle(this.logger, new ConfigDataLocationNotFoundException(mandatoryLocation));
+ 		}
+ 	}
+ }
 
 	private Set<ConfigDataLocation> getMandatoryImports(ConfigDataEnvironmentContributor contributor) {
 		List<ConfigDataLocation> imports = contributor.getImports();
