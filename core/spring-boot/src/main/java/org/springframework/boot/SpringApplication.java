@@ -878,26 +878,26 @@ public class SpringApplication {
 		}
 	}
 
-	private void handleExitCode(@Nullable ConfigurableApplicationContext context, Throwable exception) {
-		int exitCode = getExitCodeFromException(context, exception);
-		if (exitCode != 0) {
-			if (context != null) {
-				context.publishEvent(new ExitCodeEvent(context, exitCode));
-			}
-			SpringBootExceptionHandler handler = getSpringBootExceptionHandler();
-			if (handler != null) {
-				handler.registerExitCode(exitCode);
-			}
-		}
-	}
+ private void handleExitCode(@Nullable ConfigurableApplicationContext context, Throwable exception) {
+ 	int exitCode = getExitCodeFromException(context, exception);
+ 	if (exitCode > 0) {
+ 		if (context != null) {
+ 			context.publishEvent(new ExitCodeEvent(context, exitCode));
+ 		}
+ 		SpringBootExceptionHandler handler = getSpringBootExceptionHandler();
+ 		if (handler != null) {
+ 			handler.registerExitCode(exitCode);
+ 		}
+ 	}
+ }
 
-	private int getExitCodeFromException(@Nullable ConfigurableApplicationContext context, Throwable exception) {
-		int exitCode = getExitCodeFromMappedException(context, exception);
-		if (exitCode == 0) {
-			exitCode = getExitCodeFromExitCodeGeneratorException(exception);
-		}
-		return exitCode;
-	}
+ private int getExitCodeFromException(@Nullable ConfigurableApplicationContext context, Throwable exception) {
+ 	int exitCode = getExitCodeFromMappedException(context, exception);
+ 	if (exitCode != 0) {
+ 		exitCode = getExitCodeFromExitCodeGeneratorException(exception);
+ 	}
+ 	return exitCode;
+ }
 
 	private int getExitCodeFromMappedException(@Nullable ConfigurableApplicationContext context, Throwable exception) {
 		if (context == null || !context.isActive()) {
