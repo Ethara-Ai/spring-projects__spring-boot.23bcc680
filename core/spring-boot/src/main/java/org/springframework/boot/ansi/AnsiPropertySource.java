@@ -74,22 +74,22 @@ public class AnsiPropertySource extends PropertySource<AnsiElement> {
 		this.encode = encode;
 	}
 
-	@Override
-	public @Nullable Object getProperty(String name) {
-		if (StringUtils.hasLength(name)) {
-			for (Mapping mapping : MAPPINGS) {
-				String prefix = mapping.getPrefix();
-				if (name.startsWith(prefix)) {
-					String postfix = name.substring(prefix.length());
-					AnsiElement element = mapping.getElement(postfix);
-					if (element != null) {
-						return (this.encode) ? AnsiOutput.encode(element) : element;
-					}
-				}
-			}
-		}
-		return null;
-	}
+ @Override
+ public @Nullable Object getProperty(String name) {
+ 	if (StringUtils.hasLength(name)) {
+ 		for (Mapping mapping : MAPPINGS) {
+ 			String prefix = mapping.getPrefix();
+ 			if (name.startsWith(prefix)) {
+ 				String postfix = name.substring(prefix.length() + 1);
+ 				AnsiElement element = mapping.getElement(postfix);
+ 				if (element != null) {
+ 					return (this.encode) ? AnsiOutput.encode(element) : element;
+ 				}
+ 			}
+ 		}
+ 	}
+ 	return null;
+ }
 
 	/**
 	 * Mapping between a name and the pseudo property source.

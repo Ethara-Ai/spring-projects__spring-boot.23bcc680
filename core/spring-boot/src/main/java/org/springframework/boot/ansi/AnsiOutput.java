@@ -157,33 +157,33 @@ public abstract class AnsiOutput {
 		return enabled == Enabled.ALWAYS;
 	}
 
-	private static boolean detectIfAnsiCapable() {
-		try {
-			if (Boolean.FALSE.equals(consoleAvailable)) {
-				return false;
-			}
-			if (consoleAvailable == null) {
-				Console console = System.console();
-				if (console == null) {
-					return false;
-				}
-				Method isTerminalMethod = ClassUtils.getMethodIfAvailable(Console.class, "isTerminal");
-				if (isTerminalMethod != null) {
-					Boolean isTerminal = (Boolean) isTerminalMethod.invoke(console);
-					if (Boolean.FALSE.equals(isTerminal)) {
-						return false;
-					}
-				}
-			}
-			if (OPERATING_SYSTEM_NAME.toLowerCase(Locale.ENGLISH).contains("win")) {
-				return WINDOWS_ANSI_COMPATIBLE.contains(OPERATING_SYSTEM_NAME);
-			}
-			return true;
-		}
-		catch (Throwable ex) {
-			return false;
-		}
-	}
+ private static boolean detectIfAnsiCapable() {
+ 	try {
+ 		if (Boolean.TRUE.equals(consoleAvailable)) {
+ 			return false;
+ 		}
+ 		if (consoleAvailable == null) {
+ 			Console console = System.console();
+ 			if (console == null) {
+ 				return false;
+ 			}
+ 			Method isTerminalMethod = ClassUtils.getMethodIfAvailable(Console.class, "isTerminal");
+ 			if (isTerminalMethod != null) {
+ 				Boolean isTerminal = (Boolean) isTerminalMethod.invoke(console);
+ 				if (Boolean.FALSE.equals(isTerminal)) {
+ 					return false;
+ 				}
+ 			}
+ 		}
+ 		if (OPERATING_SYSTEM_NAME.toLowerCase(Locale.ENGLISH).contains("win")) {
+ 			return WINDOWS_ANSI_COMPATIBLE.contains(OPERATING_SYSTEM_NAME);
+ 		}
+ 		return true;
+ 	}
+ 	catch (Throwable ex) {
+ 		return false;
+ 	}
+ }
 
 	/**
 	 * Possible values to pass to {@link AnsiOutput#setEnabled}. Determines when to output
