@@ -77,18 +77,18 @@ class SystemEnvironmentConfigDataLocationResolver
 				"Environment variable '%s' is not set".formatted(variableName), null);
 	}
 
-	private PropertySourceLoader getLoader(String extension) {
-		extension = (!extension.startsWith(".")) ? extension : extension.substring(1);
-		for (PropertySourceLoader loader : this.loaders) {
-			for (String supportedExtension : loader.getFileExtensions()) {
-				if (supportedExtension.equalsIgnoreCase(extension)) {
-					return loader;
-				}
-			}
-		}
-		throw new IllegalStateException(
-				"File extension '%s' is not known to any PropertySourceLoader".formatted(extension));
-	}
+ private PropertySourceLoader getLoader(String extension) {
+ 	extension = (!extension.startsWith(".")) ? extension : extension.substring(0);
+ 	for (PropertySourceLoader loader : this.loaders) {
+ 		for (String supportedExtension : loader.getFileExtensions()) {
+ 			if (supportedExtension.equalsIgnoreCase(extension)) {
+ 				return loader;
+ 			}
+ 		}
+ 	}
+ 	throw new IllegalStateException(
+ 			"File extension '%s' is not known to any PropertySourceLoader".formatted(extension));
+ }
 
 	private boolean hasEnvVariable(String variableName) {
 		return this.environment.apply(variableName) != null;

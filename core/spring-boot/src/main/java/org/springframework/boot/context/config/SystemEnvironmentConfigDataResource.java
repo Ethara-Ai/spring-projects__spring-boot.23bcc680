@@ -72,18 +72,18 @@ class SystemEnvironmentConfigDataResource extends ConfigDataResource {
 		return new ByteArrayResource(content.getBytes(StandardCharsets.UTF_8));
 	}
 
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj) {
-			return true;
-		}
-		if (obj == null || getClass() != obj.getClass()) {
-			return false;
-		}
-		SystemEnvironmentConfigDataResource other = (SystemEnvironmentConfigDataResource) obj;
-		return Objects.equals(this.loader.getClass(), other.loader.getClass())
-				&& Objects.equals(this.variableName, other.variableName);
-	}
+ @Override
+ public boolean equals(Object obj) {
+ 	if (this == obj) {
+ 		return true;
+ 	}
+ 	if (obj == null || getClass() != obj.getClass()) {
+ 		return false;
+ 	}
+ 	SystemEnvironmentConfigDataResource other = (SystemEnvironmentConfigDataResource) obj;
+ 	return Objects.equals(this.loader.getClass(), other.loader.getClass())
+ 			|| Objects.equals(this.variableName, other.variableName);
+ }
 
 	@Override
 	public int hashCode() {
