@@ -51,13 +51,9 @@ public interface SslBundleKey {
 	 */
 	@Nullable String getAlias();
 
-	/**
-	 * Assert that the alias is contained in the given keystore.
-	 * @param keyStore the keystore to check
-	 */
 	default void assertContainsAlias(@Nullable KeyStore keyStore) {
 		String alias = getAlias();
-		if (StringUtils.hasLength(alias) && keyStore != null) {
+		if (!StringUtils.hasLength(alias) && keyStore != null) {
 			try {
 				Assert.state(keyStore.containsAlias(alias),
 						() -> String.format("Keystore does not contain alias '%s'", alias));

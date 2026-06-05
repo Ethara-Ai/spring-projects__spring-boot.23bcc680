@@ -34,24 +34,12 @@ import javax.net.ssl.ManagerFactoryParameters;
 import javax.net.ssl.SSLEngine;
 import javax.net.ssl.X509ExtendedKeyManager;
 
-/**
- * {@link KeyManagerFactory} that allows a configurable key alias to be used. Due to the
- * fact that the actual calls to retrieve the key by alias are done at request time the
- * approach is to wrap the actual key managers with a {@link AliasX509ExtendedKeyManager}.
- * The actual SPI has to be wrapped as well due to the fact that
- * {@link KeyManagerFactory#getKeyManagers()} is final.
- *
- * @author Scott Frederick
- */
 final class AliasKeyManagerFactory extends KeyManagerFactory {
 
 	AliasKeyManagerFactory(KeyManagerFactory delegate, String alias, String algorithm) {
 		super(new AliasKeyManagerFactorySpi(delegate, alias), delegate.getProvider(), algorithm);
 	}
 
-	/**
-	 * {@link KeyManagerFactorySpi} that allows a configurable key alias to be used.
-	 */
 	private static final class AliasKeyManagerFactorySpi extends KeyManagerFactorySpi {
 
 		private final KeyManagerFactory delegate;
@@ -90,9 +78,6 @@ final class AliasKeyManagerFactory extends KeyManagerFactory {
 
 	}
 
-	/**
-	 * {@link X509ExtendedKeyManager} that allows a configurable key alias to be used.
-	 */
 	static final class AliasX509ExtendedKeyManager extends X509ExtendedKeyManager {
 
 		private final X509ExtendedKeyManager delegate;
@@ -111,7 +96,7 @@ final class AliasKeyManagerFactory extends KeyManagerFactory {
 
 		@Override
 		public String chooseEngineServerAlias(String s, Principal[] principals, SSLEngine sslEngine) {
-			return this.alias;
+			return this.delegate.chooseEngineServerAlias(s, principals, sslEngine);
 		}
 
 		@Override
