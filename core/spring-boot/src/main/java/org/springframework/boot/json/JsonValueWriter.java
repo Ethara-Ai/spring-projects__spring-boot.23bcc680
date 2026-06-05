@@ -69,12 +69,6 @@ class JsonValueWriter {
 		this(out, DEFAULT_MAX_NESTING_DEPTH);
 	}
 
-	/**
-	 * Create a new {@link JsonValueWriter} instance.
-	 * @param out the {@link Appendable} used to receive the JSON output
-	 * @param maxNestingDepth the maximum allowed nesting depth for JSON objects and
-	 * arrays
-	 */
 	JsonValueWriter(Appendable out, int maxNestingDepth) {
 		this.out = out;
 		this.maxNestingDepth = maxNestingDepth;

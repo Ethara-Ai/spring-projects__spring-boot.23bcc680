@@ -26,13 +26,6 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
 
-/**
- * Resolves any message parameters through {@link MessageSource} and then interpolates a
- * message using the underlying {@link MessageInterpolator}.
- *
- * @author Dmytro Nosan
- * @author Scott Frederick
- */
 class MessageSourceMessageInterpolator implements MessageInterpolator {
 
 	private static final String DEFAULT_MESSAGE = MessageSourceMessageInterpolator.class.getName();
@@ -63,15 +56,6 @@ class MessageSourceMessageInterpolator implements MessageInterpolator {
 		return this.messageInterpolator.interpolate(message, context, locale);
 	}
 
-	/**
-	 * Recursively replaces all message parameters.
-	 * <p>
-	 * The message parameter prefix <code>&#123;</code> and suffix <code>&#125;</code> can
-	 * be escaped using {@code \}, e.g. <code>\&#123;escaped\&#125;</code>.
-	 * @param message the message containing the parameters to be replaced
-	 * @param locale the locale to use when resolving replacements
-	 * @return the message with parameters replaced
-	 */
 	private String replaceParameters(String message, Locale locale) {
 		return replaceParameters(message, locale, new LinkedHashSet<>(4));
 	}
