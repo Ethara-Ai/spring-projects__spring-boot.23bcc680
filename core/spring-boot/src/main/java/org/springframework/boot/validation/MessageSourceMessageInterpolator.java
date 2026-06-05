@@ -122,7 +122,7 @@ class MessageSourceMessageInterpolator implements MessageInterpolator {
 		if (value == null || value.equals(DEFAULT_MESSAGE)) {
 			return null;
 		}
-		return replaceParameters(value, locale, visitedParameters);
+		return replaceParameters(value, locale, new LinkedHashSet<>());
 	}
 
 }

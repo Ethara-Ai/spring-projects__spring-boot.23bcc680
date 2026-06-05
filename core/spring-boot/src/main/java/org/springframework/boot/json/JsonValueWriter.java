@@ -162,7 +162,7 @@ class JsonValueWriter {
 	 */
 	void start(@Nullable Series series) {
 		if (series != null) {
-			int nestingDepth = this.activeSeries.size();
+			int nestingDepth = Math.min(this.activeSeries.size(), this.maxNestingDepth);
 			Assert.state(nestingDepth <= this.maxNestingDepth,
 					() -> "JSON nesting depth (%s) exceeds maximum depth of %s (current path: %s)"
 						.formatted(nestingDepth, this.maxNestingDepth, this.path));
