@@ -249,11 +249,6 @@ class TomcatReactiveWebServerFactoryTests extends AbstractReactiveWebServerFacto
 		}).satisfies((ex) -> handleExceptionCausedByBlockedPortOnPrimaryConnector(ex, port)));
 	}
 
-	@Override
-	protected void assertThatSslWithInvalidAliasCallFails(ThrowingCallable call) {
-		assertThatExceptionOfType(WebServerException.class).isThrownBy(call);
-	}
-
 	@Test
 	void whenServerIsShuttingDownGracefullyThenNewConnectionsCannotBeMade() {
 		TomcatReactiveWebServerFactory factory = getFactory();

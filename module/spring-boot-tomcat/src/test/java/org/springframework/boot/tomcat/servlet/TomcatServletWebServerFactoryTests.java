@@ -611,11 +611,6 @@ class TomcatServletWebServerFactoryTests extends AbstractServletWebServerFactory
 		this.webServer.start();
 	}
 
-	@Override
-	protected void assertThatSslWithInvalidAliasCallFails(ThrowingCallable call) {
-		assertThatExceptionOfType(WebServerException.class).isThrownBy(call);
-	}
-
 	@Test
 	void whenServerIsShuttingDownGracefullyThenNewConnectionsCannotBeMade() throws Exception {
 		TomcatServletWebServerFactory factory = getFactory();

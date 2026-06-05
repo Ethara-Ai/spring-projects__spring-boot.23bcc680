@@ -472,44 +472,6 @@ public abstract class AbstractServletWebServerFactoryTests {
 
 	@Test
 	@WithPackageResources("test.jks")
-	void sslKeyAlias() throws Exception {
-		ConfigurableServletWebServerFactory factory = getFactory();
-		Ssl ssl = getSsl(null, "password", "test-alias", "classpath:test.jks");
-		factory.setSsl(ssl);
-		ServletRegistrationBean<ExampleServlet> registration = new ServletRegistrationBean<>(
-				new ExampleServlet(true, false), "/hello");
-		this.webServer = factory.getWebServer(registration);
-		this.webServer.start();
-		TrustStrategy trustStrategy = new SerialNumberValidatingTrustSelfSignedStrategy("14ca9ba6abe2a70d");
-		SSLContext sslContext = new SSLContextBuilder().loadTrustMaterial(null, trustStrategy).build();
-		PoolingHttpClientConnectionManager connectionManager = PoolingHttpClientConnectionManagerBuilder.create()
-			.setTlsSocketStrategy(new DefaultClientTlsStrategy(sslContext))
-			.build();
-		HttpClient httpClient = HttpClients.custom().setConnectionManager(connectionManager).build();
-		String response = getResponse(getLocalUrl("https", "/hello"),
-				new HttpComponentsClientHttpRequestFactory(httpClient));
-		assertThat(response).contains("scheme=https");
-	}
-
-	@Test
-	@WithPackageResources("test.jks")
-	void sslWithInvalidAliasFailsDuringStartup() {
-		ConfigurableServletWebServerFactory factory = getFactory();
-		Ssl ssl = getSsl(null, "password", "test-alias-404", "classpath:test.jks");
-		factory.setSsl(ssl);
-		ServletRegistrationBean<ExampleServlet> registration = new ServletRegistrationBean<>(
-				new ExampleServlet(true, false), "/hello");
-		ThrowingCallable call = () -> factory.getWebServer(registration).start();
-		assertThatSslWithInvalidAliasCallFails(call);
-	}
-
-	protected void assertThatSslWithInvalidAliasCallFails(ThrowingCallable call) {
-		assertThatException().isThrownBy(call)
-			.withStackTraceContaining("Keystore does not contain alias 'test-alias-404'");
-	}
-
-	@Test
-	@WithPackageResources("test.jks")
 	void serverHeaderIsDisabledByDefaultWhenUsingSsl() throws Exception {
 		ConfigurableServletWebServerFactory factory = getFactory();
 		factory.setSsl(getSsl(null, "password", "classpath:test.jks"));

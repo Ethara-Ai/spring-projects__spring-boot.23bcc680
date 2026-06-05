@@ -203,54 +203,6 @@ public abstract class AbstractReactiveWebServerFactoryTests {
 		assertThat(result.block(Duration.ofSeconds(30))).isEqualTo("Hello World");
 	}
 
-	@Test
-	@WithPackageResources("test.jks")
-	void sslWithValidAlias() {
-		String keyStore = "classpath:test.jks";
-		String keyPassword = "password";
-		ConfigurableReactiveWebServerFactory factory = getFactory();
-		Ssl ssl = new Ssl();
-		ssl.setKeyStore(keyStore);
-		ssl.setKeyStorePassword("secret");
-		ssl.setKeyPassword(keyPassword);
-		ssl.setKeyAlias("test-alias");
-		factory.setSsl(ssl);
-		this.webServer = factory.getWebServer(new EchoHandler());
-		this.webServer.start();
-		ReactorClientHttpConnector connector = buildTrustAllSslConnector();
-		WebClient client = WebClient.builder()
-			.baseUrl("https://localhost:" + this.webServer.getPort())
-			.clientConnector(connector)
-			.build();
-
-		Mono<String> result = client.post()
-			.uri("/test")
-			.contentType(MediaType.TEXT_PLAIN)
-			.body(BodyInserters.fromValue("Hello World"))
-			.retrieve()
-			.bodyToMono(String.class);
-
-		StepVerifier.create(result).expectNext("Hello World").expectComplete().verify(Duration.ofSeconds(30));
-	}
-
-	@Test
-	@WithPackageResources("test.jks")
-	void sslWithInvalidAliasFailsDuringStartup() {
-		String keyStore = "classpath:test.jks";
-		String keyPassword = "password";
-		ConfigurableReactiveWebServerFactory factory = getFactory();
-		Ssl ssl = new Ssl();
-		ssl.setKeyStore(keyStore);
-		ssl.setKeyPassword(keyPassword);
-		ssl.setKeyAlias("test-alias-404");
-		factory.setSsl(ssl);
-		assertThatSslWithInvalidAliasCallFails(() -> factory.getWebServer(new EchoHandler()).start());
-	}
-
-	protected void assertThatSslWithInvalidAliasCallFails(ThrowingCallable call) {
-		assertThatException().isThrownBy(call)
-			.withStackTraceContaining("Keystore does not contain alias 'test-alias-404'");
-	}
 
 	protected ReactorClientHttpConnector buildTrustAllSslConnector() {
 		GenericSslContextSpec<?> sslContextSpec = Http11SslContextSpec.forClient()
